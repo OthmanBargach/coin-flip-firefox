@@ -1,0 +1,238 @@
+{
+  "extName": {
+    "message": "Heads or Tails"
+  },
+  "extShortName": {
+    "message": "Heads or Tails"
+  },
+  "extDescription": {
+    "message": "Flip a coin with a smooth 3D animation. Collect coins, track your streaks, and let fate decide."
+  },
+  "tabFlip": {
+    "message": "Flip"
+  },
+  "tabCollection": {
+    "message": "Collection"
+  },
+  "tabStats": {
+    "message": "Stats"
+  },
+  "soundOn": {
+    "message": "Sound on"
+  },
+  "soundOff": {
+    "message": "Sound off"
+  },
+  "flipButton": {
+    "message": "Flip"
+  },
+  "flipHint": {
+    "message": "or press Space"
+  },
+  "flipping": {
+    "message": "In the air…"
+  },
+  "heads": {
+    "message": "Heads"
+  },
+  "tails": {
+    "message": "Tails"
+  },
+  "edge": {
+    "message": "On the edge!"
+  },
+  "edgeQuip": {
+    "message": "1 chance in 1000. Nobody will believe you."
+  },
+  "quip_1": {
+    "message": "Fate has spoken."
+  },
+  "quip_2": {
+    "message": "No appeals."
+  },
+  "quip_3": {
+    "message": "The coin never lies."
+  },
+  "quip_4": {
+    "message": "It is written."
+  },
+  "quip_5": {
+    "message": "Final decision."
+  },
+  "quip_6": {
+    "message": "Chance knows best."
+  },
+  "quip_7": {
+    "message": "You asked for it."
+  },
+  "quip_8": {
+    "message": "Never argue with a coin."
+  },
+  "decisionToggle": {
+    "message": "Decision mode"
+  },
+  "decisionHeadsLabel": {
+    "message": "If heads"
+  },
+  "decisionTailsLabel": {
+    "message": "If tails"
+  },
+  "decisionHeadsPlaceholder": {
+    "message": "e.g. Pizza"
+  },
+  "decisionTailsPlaceholder": {
+    "message": "e.g. Sushi"
+  },
+  "streakText": {
+    "message": "$COUNT$ × $SIDE$ in a row",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "side": {
+        "content": "$2"
+      }
+    }
+  },
+  "streakOdds": {
+    "message": "1 chance in $ODDS$",
+    "placeholders": {
+      "odds": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyLabel": {
+    "message": "Last flips"
+  },
+  "collectionHint": {
+    "message": "Pick an unlocked coin to use it. Coins wear out as you flip them."
+  },
+  "wear": {
+    "message": "Wear: $PCT$%",
+    "placeholders": {
+      "pct": {
+        "content": "$1"
+      }
+    }
+  },
+  "lockedFlips": {
+    "message": "Unlocks at $N$ flips",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "lockedEdge": {
+    "message": "Land on the edge to unlock"
+  },
+  "lockedSeason": {
+    "message": "Flip during: $SEASON$",
+    "placeholders": {
+      "season": {
+        "content": "$1"
+      }
+    }
+  },
+  "inHand": {
+    "message": "In hand"
+  },
+  "toastUnlocked": {
+    "message": "New coin: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "seasonActive": {
+    "message": "Seasonal theme: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "coin_gold": {
+    "message": "Gold"
+  },
+  "coin_silver": {
+    "message": "Silver"
+  },
+  "coin_copper": {
+    "message": "Copper"
+  },
+  "coin_jade": {
+    "message": "Jade"
+  },
+  "coin_obsidian": {
+    "message": "Obsidian"
+  },
+  "coin_holo": {
+    "message": "Holographic"
+  },
+  "coin_edge": {
+    "message": "Tightrope"
+  },
+  "coin_winter": {
+    "message": "Snowflake"
+  },
+  "coin_halloween": {
+    "message": "Pumpkin"
+  },
+  "coin_easter": {
+    "message": "Chocolate"
+  },
+  "coin_valentine": {
+    "message": "Heart"
+  },
+  "coin_summer": {
+    "message": "Sun"
+  },
+  "season_winter": {
+    "message": "Winter holidays (Dec 1 – Jan 6)"
+  },
+  "season_halloween": {
+    "message": "Halloween (Oct 20 – Nov 2)"
+  },
+  "season_easter": {
+    "message": "Easter week"
+  },
+  "season_valentine": {
+    "message": "Valentine's (Feb 7 – 14)"
+  },
+  "season_summer": {
+    "message": "Summer (Jun 21 – Jul 21)"
+  },
+  "statTotal": {
+    "message": "Flips"
+  },
+  "statHeads": {
+    "message": "Heads"
+  },
+  "statTails": {
+    "message": "Tails"
+  },
+  "statEdges": {
+    "message": "Edges"
+  },
+  "statCurrentStreak": {
+    "message": "Current streak"
+  },
+  "statBestStreak": {
+    "message": "Best streak"
+  },
+  "statCoins": {
+    "message": "Coins collected"
+  },
+  "statsReset": {
+    "message": "Reset stats"
+  },
+  "statsResetConfirm": {
+    "message": "Click again to confirm (your collection is kept)"
+  },
+  "statsResetDone": {
+    "message": "Stats reset"
+  }
+}

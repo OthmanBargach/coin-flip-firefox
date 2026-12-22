@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pile ou Face</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1 class="title">
+      <span data-i18n="extName">Pile ou Face</span>
+      <span class="season-badge" id="season-badge" hidden></span>
+    </h1>
+    <button class="icon-btn" id="sound-btn" type="button" aria-pressed="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/>
+        <path class="wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        <path class="mute" d="M16 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" id="tab-flip" aria-controls="view-flip" aria-selected="true" data-i18n="tabFlip">Lancer</button>
+    <button role="tab" id="tab-collection" aria-controls="view-collection" aria-selected="false" tabindex="-1" data-i18n="tabCollection">Collection</button>
+    <button role="tab" id="tab-stats" aria-controls="view-stats" aria-selected="false" tabindex="-1" data-i18n="tabStats">Stats</button>
+  </nav>
+
+  <main>
+    <!-- Flip -->
+    <section class="view" id="view-flip" role="tabpanel" aria-labelledby="tab-flip">
+      <div class="stage" id="stage" aria-hidden="true">
+        <div class="particles" id="particles"></div>
+        <div class="scene">
+          <div class="table">
+            <div class="shadow" id="shadow"></div>
+            <div class="toss" id="toss">
+              <div class="coin" id="coin" data-coin="gold">
+                <div class="face face--heads coin-art"><span class="glyph" id="glyph-heads"></span></div>
+                <div class="face face--tails coin-art"><span class="glyph" id="glyph-tails">1</span></div>
+                <div class="edge" id="edge"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="result" aria-live="polite">
+        <p class="result-main" id="result-main">&nbsp;</p>
+        <p class="result-sub" id="result-sub">&nbsp;</p>
+      </div>
+
+      <p class="streak" id="streak">&nbsp;</p>
+
+      <div class="history" id="history" aria-hidden="true"></div>
+
+      <button class="flip-btn" id="flip-btn" type="button" data-i18n="flipButton">Lancer</button>
+      <p class="hint" data-i18n="flipHint">ou appuie sur Espace</p>
+
+      <div class="decision" id="decision">
+        <label class="switch">
+          <input type="checkbox" id="decision-toggle">
+          <span class="switch-track" aria-hidden="true"></span>
+          <span data-i18n="decisionToggle">Mode décision</span>
+        </label>
+        <div class="decision-fields" id="decision-fields" hidden>
+          <label>
+            <span data-i18n="decisionHeadsLabel">Si Face</span>
+            <input type="text" id="decision-heads" maxlength="24" autocomplete="off" data-i18n-placeholder="decisionHeadsPlaceholder">
+          </label>
+          <label>
+            <span data-i18n="decisionTailsLabel">Si Pile</span>
+            <input type="text" id="decision-tails" maxlength="24" autocomplete="off" data-i18n-placeholder="decisionTailsPlaceholder">
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collection -->
+    <section class="view" id="view-collection" role="tabpanel" aria-labelledby="tab-collection" hidden>
+      <p class="muted" data-i18n="collectionHint"></p>
+      <div class="collection" id="collection"></div>
+    </section>
+
+    <!-- Stats -->
+    <section class="view" id="view-stats" role="tabpanel" aria-labelledby="tab-stats" hidden>
+      <dl class="stats" id="stats"></dl>
+      <button class="ghost-btn" id="reset-btn" type="button" data-i18n="statsReset">Réinitialiser</button>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

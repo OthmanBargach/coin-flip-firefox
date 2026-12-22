@@ -1,0 +1,24 @@
+{
+  "name": "coin-flip-firefox",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Firefox extension: flip a coin with a smooth 3D animation, collectible coins and streak stats.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OthmanBargach/coin-flip-firefox.git"
+  },
+  "scripts": {
+    "start": "web-ext run",
+    "lint": "web-ext lint",
+    "build": "web-ext build --overwrite-dest",
+    "preview": "python3 -m http.server 8765 --directory src"
+  },
+  "devDependencies": {
+    "web-ext": "^10.10.0"
+  },
+  "webExt": {
+    "sourceDir": "src",
+    "artifactsDir": "web-ext-artifacts"
+  }
+}

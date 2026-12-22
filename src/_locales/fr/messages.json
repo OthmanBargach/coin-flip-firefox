@@ -1,0 +1,238 @@
+{
+  "extName": {
+    "message": "Pile ou Face"
+  },
+  "extShortName": {
+    "message": "Pile ou Face"
+  },
+  "extDescription": {
+    "message": "Lancez une pièce avec une animation 3D soignée. Collectionnez des pièces, suivez vos séries et laissez le destin décider."
+  },
+  "tabFlip": {
+    "message": "Lancer"
+  },
+  "tabCollection": {
+    "message": "Collection"
+  },
+  "tabStats": {
+    "message": "Stats"
+  },
+  "soundOn": {
+    "message": "Son activé"
+  },
+  "soundOff": {
+    "message": "Son coupé"
+  },
+  "flipButton": {
+    "message": "Lancer"
+  },
+  "flipHint": {
+    "message": "ou appuie sur Espace"
+  },
+  "flipping": {
+    "message": "En l'air…"
+  },
+  "heads": {
+    "message": "Face"
+  },
+  "tails": {
+    "message": "Pile"
+  },
+  "edge": {
+    "message": "Sur la tranche !"
+  },
+  "edgeQuip": {
+    "message": "Une chance sur 1000. Personne ne va te croire."
+  },
+  "quip_1": {
+    "message": "Le destin a parlé."
+  },
+  "quip_2": {
+    "message": "Pas de recours possible."
+  },
+  "quip_3": {
+    "message": "La pièce ne ment jamais."
+  },
+  "quip_4": {
+    "message": "C'est écrit."
+  },
+  "quip_5": {
+    "message": "Décision irrévocable."
+  },
+  "quip_6": {
+    "message": "Le hasard fait bien les choses."
+  },
+  "quip_7": {
+    "message": "Tu l'as voulu, tu l'as eu."
+  },
+  "quip_8": {
+    "message": "On ne discute pas avec une pièce."
+  },
+  "decisionToggle": {
+    "message": "Mode décision"
+  },
+  "decisionHeadsLabel": {
+    "message": "Si Face"
+  },
+  "decisionTailsLabel": {
+    "message": "Si Pile"
+  },
+  "decisionHeadsPlaceholder": {
+    "message": "ex. Pizza"
+  },
+  "decisionTailsPlaceholder": {
+    "message": "ex. Sushi"
+  },
+  "streakText": {
+    "message": "$COUNT$ × $SIDE$ d'affilée",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "side": {
+        "content": "$2"
+      }
+    }
+  },
+  "streakOdds": {
+    "message": "1 chance sur $ODDS$",
+    "placeholders": {
+      "odds": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyLabel": {
+    "message": "Derniers lancers"
+  },
+  "collectionHint": {
+    "message": "Choisis une pièce débloquée pour l'utiliser. Les pièces s'usent à force d'être lancées."
+  },
+  "wear": {
+    "message": "Usure : $PCT$ %",
+    "placeholders": {
+      "pct": {
+        "content": "$1"
+      }
+    }
+  },
+  "lockedFlips": {
+    "message": "Débloquée à $N$ lancers",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "lockedEdge": {
+    "message": "Tombe sur la tranche pour la débloquer"
+  },
+  "lockedSeason": {
+    "message": "Lance pendant : $SEASON$",
+    "placeholders": {
+      "season": {
+        "content": "$1"
+      }
+    }
+  },
+  "inHand": {
+    "message": "En main"
+  },
+  "toastUnlocked": {
+    "message": "Nouvelle pièce : $NAME$ !",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "seasonActive": {
+    "message": "Thème de saison : $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "coin_gold": {
+    "message": "Or"
+  },
+  "coin_silver": {
+    "message": "Argent"
+  },
+  "coin_copper": {
+    "message": "Cuivre"
+  },
+  "coin_jade": {
+    "message": "Jade"
+  },
+  "coin_obsidian": {
+    "message": "Obsidienne"
+  },
+  "coin_holo": {
+    "message": "Holographique"
+  },
+  "coin_edge": {
+    "message": "Funambule"
+  },
+  "coin_winter": {
+    "message": "Flocon"
+  },
+  "coin_halloween": {
+    "message": "Citrouille"
+  },
+  "coin_easter": {
+    "message": "Chocolat"
+  },
+  "coin_valentine": {
+    "message": "Cœur"
+  },
+  "coin_summer": {
+    "message": "Soleil"
+  },
+  "season_winter": {
+    "message": "Fêtes d'hiver (1er déc. – 6 janv.)"
+  },
+  "season_halloween": {
+    "message": "Halloween (20 oct. – 2 nov.)"
+  },
+  "season_easter": {
+    "message": "Semaine de Pâques"
+  },
+  "season_valentine": {
+    "message": "Saint-Valentin (7 – 14 févr.)"
+  },
+  "season_summer": {
+    "message": "Été (21 juin – 21 juil.)"
+  },
+  "statTotal": {
+    "message": "Lancers"
+  },
+  "statHeads": {
+    "message": "Face"
+  },
+  "statTails": {
+    "message": "Pile"
+  },
+  "statEdges": {
+    "message": "Tranches"
+  },
+  "statCurrentStreak": {
+    "message": "Série en cours"
+  },
+  "statBestStreak": {
+    "message": "Meilleure série"
+  },
+  "statCoins": {
+    "message": "Pièces collectionnées"
+  },
+  "statsReset": {
+    "message": "Réinitialiser les stats"
+  },
+  "statsResetConfirm": {
+    "message": "Clique encore pour confirmer (la collection est conservée)"
+  },
+  "statsResetDone": {
+    "message": "Stats réinitialisées"
+  }
+}
