@@ -1,8 +1,8 @@
 # Changelog
 
-## 0.1.0 — unreleased
+## 1.0.0 — 2026-12-24
 
-First version.
+First public version.
 
 - 3D coin flip in the style of a mobile game: toss, spin, bounce, impact. Press again to bring the coin down at once. Respects "reduce motion".
 - 1 in 1000 chance to land on the edge.

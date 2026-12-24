@@ -139,7 +139,7 @@ This is a source of inspiration, not a certification.
 ## Releasing
 
 1. Change `version` in `src/manifest.json` and `package.json`, and update `CHANGELOG.md`.
-2. Commit, then tag: `git tag v0.2.0 && git push --tags`.
+2. Commit, then tag: `git tag v1.1.0 && git push --tags`.
 3. The *Release* workflow checks and builds the extension, submits it to addons.mozilla.org and creates a GitHub release.
 
 It needs two repository secrets, `AMO_JWT_ISSUER` and `AMO_JWT_SECRET`, created from your [AMO API keys](https://addons.mozilla.org/developers/addon/api/key/).
