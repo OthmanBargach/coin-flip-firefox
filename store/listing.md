@@ -6,7 +6,7 @@ What to fill in when submitting the extension, in the order of the form. Keep it
 |---|---|
 | Distribution | On this site |
 | File | `web-ext-artifacts/heads_or_tails-<version>.zip`, made by `npm run build` |
-| Platforms | Firefox. Add Firefox for Android once it has been tried on a real phone |
+| Platforms | Firefox and Firefox for Android, both declared in the manifest |
 | Source code | No: nothing is minified, bundled or generated |
 | Experimental | No |
 | Requires payment | No |
@@ -19,7 +19,7 @@ What to fill in when submitting the extension, in the order of the form. Keep it
 
 **Notes for reviewers:**
 
-> The package is the `src/` folder of the public repository, as it is: no build step, no minified code, no third-party library. Nothing is loaded from the network, and the content security policy forbids it. The only link opens the page of the project. The two bundled fonts are under the SIL Open Font License.
+> The package is the `src/` folder of the public repository (https://github.com/OthmanBargach/coin-flip-firefox), as it is: no build step, no minified code, no third-party library. Nothing is loaded from the network, and the content security policy forbids it. The only link opens the page of the project. The two bundled fonts are under the SIL Open Font License.
 >
 > Some things are rare: a 1 in 1000 chance to land on the edge, and coins that depend on the date. `npm run preview -- --result edge --date 2026-10-31`, in the repository, shows them in an ordinary tab.
 
@@ -43,7 +43,7 @@ Elle s'envole, tourne et rebondit dans une animation 3D soignée. Pressé ? Appu
 - **Suis tes séries.** « 5 × Face d'affilée · 1 chance sur 32 » : sauras-tu battre ton record ?
 - **Croise les doigts.** Une fois sur mille, la pièce tombe sur la tranche.
 - **Change d'ambiance.** L'hiver, la Saint-Valentin, Pâques, l'été et Halloween ont leur ciel et leur pièce.
-- **Joue à la souris ou au clavier.** Alt+Maj+P ouvre la fenêtre (Ctrl+Maj+P sur Mac), Espace lance la pièce. Le son est discret, et se coupe d'un clic.
+- **Joue comme tu veux.** Au doigt, à la souris ou au clavier : Alt+Maj+P ouvre la fenêtre (Ctrl+Maj+P sur Mac), Espace lance la pièce. Le son est discret, et se coupe d'un clic.
 
 **Rien ne sort de ton navigateur** : aucune collecte de données, aucune requête réseau. Et la pièce n'est pas truquée : le hasard vient du générateur cryptographique de Firefox.
 
@@ -69,7 +69,7 @@ It flies, spins and bounces in a smooth 3D animation. In a hurry? Press again an
 - **Follow your streaks.** “5 × Heads in a row · 1 chance in 32”: can you beat your record?
 - **Cross your fingers.** Once in a thousand flips, the coin lands on its edge.
 - **Enjoy the seasons.** Winter, Valentine's Day, Easter, summer and Halloween have their own sky and their own coin.
-- **Play with the mouse or the keyboard.** Alt+Shift+P opens the popup (Ctrl+Shift+P on a Mac), Space flips the coin. The sound is discreet, and one click away from silence.
+- **Play your way.** With a finger, the mouse or the keyboard: Alt+Shift+P opens the popup (Ctrl+Shift+P on a Mac), Space flips the coin. The sound is discreet, and one click away from silence.
 
 **Nothing leaves your browser**: no data collection, no network requests. And the coin is fair: chance comes from the cryptographic generator of Firefox.
 
@@ -79,7 +79,9 @@ The code is open: https://github.com/OthmanBargach/coin-flip-firefox
 
 ## Pictures
 
-In [`screenshots/`](screenshots), 1280 × 800. The store takes a single set for every language, so the interface is in English and no text is added to the pictures: only their captions are translated.
+**Icon:** [`icon.png`](icon.png), 128 × 128, made from [`icon.svg`](icon.svg). The store does not take the SVG icon of the extension.
+
+**Screenshots:** in [`screenshots/`](screenshots), 1280 × 800. The store takes a single set for every language, so the interface is in English and no text is added to the pictures: only their captions are translated.
 
 | File | 🇫🇷 | 🇬🇧 |
 |---|---|---|
