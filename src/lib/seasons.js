@@ -1,7 +1,36 @@
-// Seasonal themes, computed from the local date only.
+// Seasonal themes, worked out from the local date only (no network, no location).
 
-/** Easter Sunday (Gregorian), anonymous algorithm. */
-function easterSunday(year) {
+/**
+ * @typedef {object} Season
+ * @property {string} id Also the value of <html data-season="…">, see popup/base.css.
+ * @property {string[]} symbols What falls from the sky, and the badge next to the title (the first one).
+ */
+
+/**
+ * Seasons that start and end on the same dates every year, as [month, day].
+ * `from` may be later in the year than `to`: the season then spans New Year.
+ */
+const FIXED_SEASONS = Object.freeze([
+  { id: 'winter', from: [12, 1], to: [1, 6], symbols: ['snowflake'] },
+  { id: 'valentine', from: [2, 7], to: [2, 14], symbols: ['heart'] },
+  { id: 'summer', from: [6, 21], to: [7, 21], symbols: ['sun', 'sparkle'] },
+  { id: 'halloween', from: [10, 20], to: [11, 2], symbols: ['moon', 'sparkle'] },
+]);
+
+/** Easter moves every year: from the Monday before to the Monday after. */
+const EASTER = Object.freeze({ id: 'easter', symbols: ['flower'], daysBefore: 6, daysAfter: 1 });
+
+/** @returns {number} A number that sorts dates within a year: 1225 is December 25. */
+const dayKey = (month, day) => month * 100 + day;
+
+/**
+ * Easter Sunday in the Gregorian calendar (Meeus/Jones/Butcher algorithm).
+ * The variable names are those of the published algorithm.
+ *
+ * @param {number} year
+ * @returns {Date} Midnight, local time.
+ */
+export function easterSunday(year) {
   const a = year % 19;
   const b = Math.floor(year / 100);
   const c = year % 100;
@@ -19,49 +48,29 @@ function easterSunday(year) {
   return new Date(year, month - 1, day);
 }
 
-const DAY = 24 * 60 * 60 * 1000;
-
-export const SEASONS = [
-  {
-    id: 'winter',
-    badge: '❄︎',
-    particles: ['❄︎', '❅︎', '❆︎'],
-    match: (d) => d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6),
-  },
-  {
-    id: 'valentine',
-    badge: '♥︎',
-    particles: ['♥︎', '♡︎'],
-    match: (d) => d.getMonth() === 1 && d.getDate() >= 7 && d.getDate() <= 14,
-  },
-  {
-    id: 'easter',
-    badge: '✿︎',
-    particles: ['✿︎', '❀︎'],
-    match: (d) => {
-      const day = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-      const easter = easterSunday(d.getFullYear());
-      return day >= easter - 6 * DAY && day <= easter.getTime() + 1 * DAY;
-    },
-  },
-  {
-    id: 'summer',
-    badge: '☀︎',
-    particles: ['✦︎', '✧︎'],
-    match: (d) => (d.getMonth() === 5 && d.getDate() >= 21) || (d.getMonth() === 6 && d.getDate() <= 21),
-  },
-  {
-    id: 'halloween',
-    badge: '☾︎',
-    particles: ['✦︎', '☾︎', '·'],
-    match: (d) => (d.getMonth() === 9 && d.getDate() >= 20) || (d.getMonth() === 10 && d.getDate() <= 2),
-  },
-];
-
-export function currentSeason(date = new Date()) {
-  return SEASONS.find((s) => s.match(date)) ?? null;
+/**
+ * @param {Date} date
+ * @returns {boolean}
+ */
+function isEaster(date) {
+  const sunday = easterSunday(date.getFullYear());
+  // Days are added through the calendar, not as 24-hour spans: the clocks may change that week.
+  const shifted = (days) => new Date(sunday.getFullYear(), sunday.getMonth(), sunday.getDate() + days);
+  const today = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  return today >= shifted(-EASTER.daysBefore) && today <= shifted(EASTER.daysAfter);
 }
 
-export function seasonById(id) {
-  return SEASONS.find((s) => s.id === id) ?? null;
+/**
+ * @param {Date} [date]
+ * @returns {Season | null} The season on that day, if any.
+ */
+export function currentSeason(date = new Date()) {
+  const today = dayKey(date.getMonth() + 1, date.getDate());
+  const fixed = FIXED_SEASONS.find(({ from, to }) => {
+    const start = dayKey(...from);
+    const end = dayKey(...to);
+    return start <= end ? today >= start && today <= end : today >= start || today <= end;
+  });
+  if (fixed) return fixed;
+  return isEaster(date) ? EASTER : null;
 }

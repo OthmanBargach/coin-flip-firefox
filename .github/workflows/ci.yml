@@ -1,22 +1,39 @@
 name: CI
 
+# Checks every push to main and every pull request: static analysis, tests, build.
+
 on:
   push:
     branches: [main]
   pull_request:
 
+# Least privilege: these jobs only need to read the code.
+permissions:
+  contents: read
+
+# A new push cancels the checks of the previous one.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  lint:
+  check:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      # Actions are pinned to a commit: a version tag can be moved to other code, a commit cannot.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: 22
-      - run: npm install --no-audit --no-fund
-      - run: npm run lint
-      - run: npm run build
-      - uses: actions/upload-artifact@v4
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      # "ci" installs exactly what package-lock.json lists, and no package may run its own script.
+      - run: npm ci --ignore-scripts --no-fund
+      - run: npm run check
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: extension-zip
           path: web-ext-artifacts/*.zip
+          if-no-files-found: error
+          retention-days: 14

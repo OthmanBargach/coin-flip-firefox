@@ -5,6 +5,7 @@
   "description": "__MSG_extDescription__",
   "version": "0.1.0",
   "default_locale": "en",
+  "homepage_url": "https://github.com/OthmanBargach/coin-flip-firefox",
   "icons": {
     "48": "icons/icon.svg",
     "96": "icons/icon.svg",
@@ -13,16 +14,37 @@
   "action": {
     "default_popup": "popup/popup.html",
     "default_title": "__MSG_extName__",
-    "default_icon": "icons/icon.svg"
+    "default_icon": {
+      "16": "icons/icon-small.svg",
+      "32": "icons/icon-small.svg"
+    }
   },
-  "permissions": ["storage"],
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+P",
+        "mac": "MacCtrl+Shift+P"
+      }
+    }
+  },
+  "permissions": [
+    "storage"
+  ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'"
+  },
   "browser_specific_settings": {
     "gecko": {
       "id": "{5ecf981d-2cc8-4d66-9429-069c59512fe8}",
       "strict_min_version": "142.0",
       "data_collection_permissions": {
-        "required": ["none"]
+        "required": [
+          "none"
+        ]
       }
+    },
+    "gecko_android": {
+      "strict_min_version": "142.0"
     }
   }
 }

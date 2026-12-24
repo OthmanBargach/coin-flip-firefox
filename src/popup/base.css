@@ -1,0 +1,249 @@
+/* Foundations: fonts, colours, sizes, and the few looks shared by every component.
+   Loaded first; coin.css draws the coin and popup.css lays out the interface. */
+
+/* The fonts are bundled (SIL OFL 1.1) so that texts have the same width on every system. */
+@font-face {
+  font-family: "Lilita One";
+  src: url("../fonts/LilitaOne-Regular.ttf") format("truetype");
+}
+@font-face {
+  font-family: Nunito;
+  font-weight: 200 1000;
+  src: url("../fonts/Nunito-latin.woff2") format("woff2");
+}
+
+/* ───────────────────────── Design tokens ───────────────────────── */
+
+/* One look for light and dark systems: the scene is a world of its own. */
+:root {
+  color-scheme: only light;
+
+  /* Every colour of the interface; the other tones are mixed from them. Each one has a
+     single meaning. The colours of the coins are in coin.css. */
+  --ink: #1d1530;                     /* every contour, and dark text */
+  --white: #fff;
+  --pale: #dbe7ff;                    /* secondary text, on dark */
+  --sun: #ffd43b;                     /* highlighted figures */
+  --navy: #17307f;                    /* boxes */
+  --well: #0b1a52;                    /* what is dug into a box */
+  --cream: #fff8e4;                   /* text fields */
+  --green: #7fd12b;                   /* the main action, and what is switched on */
+  --green-top: #b8f04a;
+  --blue: #2f5fc4;                    /* the other things to press */
+  --blue-top: #3b6fd6;
+  --gold: #f9a215;                    /* selected, or just won */
+  --gold-top: #ffc928;
+  --red: #cf2a31;                     /* danger */
+  --slate: #6d7ba0;                   /* switched off */
+  --pink: #ff6fb8;                    /* new */
+  --heads: #ff8674;
+  --tails: #a7b1ff;
+  --edge: #ffd84a;
+
+  --sky-1: #58c8ff;                   /* sky: around the coin… */
+  --sky-2: #1f6fd6;
+  --sky-3: #173f9c;                   /* …to the edges of the window */
+
+  /* Lilita One is for the big words. Below 22px, the dot of its "i" is less than a
+     pixel away from the stem and disappears: Nunito takes over. */
+  --display: "Lilita One", Nunito, ui-rounded, system-ui, sans-serif;
+  --reading: Nunito, ui-rounded, system-ui, sans-serif;
+
+  /* Five sizes of text, far enough from each other to be told apart. */
+  --size-result: 44px;
+  --size-action: 26px;                /* main button, figures */
+  --size-title: 22px;
+  --size-control: 16px;               /* tabs, buttons, fields */
+  --size-detail: 14px;
+
+  /* Four distances between things, besides the margin of the interface. */
+  --tiny: 2px;
+  --small: 4px;
+  --medium: 8px;
+  --large: 12px;
+
+  /* Sizes are whole pixels, so that nothing falls between two pixels of the screen. */
+  --line: 3px;                        /* thickness of the contours */
+  --gutter: 14px;                     /* margin around the interface */
+  --press: 32px;                      /* height of a small control, larger for fingers: see .is-page */
+  --coin: 132px;                      /* diameter (read by coin.js) */
+  --thickness: 20px;                  /* of the coin (read by coin.js) */
+
+  /* Vertical centre of the sky, moved onto the coin by popup.js. */
+  --sun-y: 201px;
+}
+
+/* Seasonal skies, chosen to stay far from the gold of the first coin. The dates are in lib/seasons.js. */
+[data-season="winter"]    { --sky-1: #a5e3ff; --sky-2: #4486dc; --sky-3: #2c3c98; }
+[data-season="valentine"] { --sky-1: #ffa9c4; --sky-2: #d8467e; --sky-3: #7d1f5e; }
+[data-season="easter"]    { --sky-1: #b9ec7c; --sky-2: #37a06a; --sky-3: #17605c; }
+[data-season="summer"]    { --sky-1: #8ff0e4; --sky-2: #19a9bd; --sky-3: #0b5f8a; }
+[data-season="halloween"] { --sky-1: #a970e8; --sky-2: #57309f; --sky-3: #28174f; }
+
+/* ───────────────────────── Page ───────────────────────── */
+
+/* Pseudo-elements are listed too: "*" alone does not reach them, and they would
+   then be larger than the size they are given. */
+*, *::before, *::after { box-sizing: border-box; }
+
+/* The tab on display is named on <html> by popup.js. Rays shine behind the coin only:
+   behind figures and small texts, they would be noise. */
+html {
+  min-height: 100%;                   /* the sky fills the window, whatever its size */
+  background: linear-gradient(color-mix(in srgb, var(--sky-2), var(--sky-3) 70%), var(--sky-3)) var(--sky-3);
+  text-size-adjust: none;
+}
+html[data-view="flip"] {
+  background:
+    repeating-conic-gradient(from 0deg at 50% var(--sun-y), rgb(255 255 255 / 0.11) 0 15deg, transparent 15deg 30deg),
+    radial-gradient(circle at 50% var(--sun-y), var(--sky-1), var(--sky-2) 240px, var(--sky-3) 460px),
+    var(--sky-3);
+}
+
+/* Popup of the toolbar. Firefox gives it the size of its content, up to 800 × 600:
+   a fixed size keeps it still when the tab changes. "max-width" only matters when a
+   classic scrollbar takes some of the width, on a screen too low for the popup. */
+body {
+  display: flex;
+  flex-direction: column;
+  width: 340px;
+  max-width: 100%;
+  height: 564px;
+  margin: 0 auto;
+  color: var(--white);
+  font: 700 var(--size-detail)/18px var(--reading);
+}
+
+/* Full page: phones and tablets, or the popup opened in a tab. See popup.js.
+   The interface fills a phone, and stays in the middle of a larger screen. */
+.is-page {
+  --press: 48px;                      /* what Android recommends for a finger */
+  display: grid;
+  grid-template-columns: 100%;
+  align-content: center;
+  justify-items: center;
+  min-height: 100dvh;
+}
+.is-page body {
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  min-height: max(564px, min(100dvh, 860px));
+}
+
+h1, h2, p, dl, dd { margin: 0; }
+h1, h2 { font-weight: 400; }
+button, input { font: inherit; color: inherit; }
+button { padding: 0; border: 0; background: none; cursor: pointer; touch-action: manipulation; }
+[hidden] { display: none !important; }
+
+/* ───────────────────────── Shared looks ───────────────────────── */
+
+/* Backgrounds of boxes with a contour are clipped to their "padding-box": they stop
+   at the contour, instead of shining through the smoothed pixels of its corners. */
+
+/* Big lettering with a dark contour, readable on any background. */
+.outlined {
+  font-family: var(--display);
+  font-weight: 400;
+  -webkit-text-stroke: 4px var(--ink);
+  paint-order: stroke fill;
+}
+
+/* Dark box. */
+.panel {
+  border: var(--line) solid var(--ink);
+  border-radius: 14px;
+  background: var(--navy) padding-box;
+}
+
+/* Relief means "this can be pressed", and nothing else has any: light on top, shade
+   at the bottom, and a lip underneath into which it sinks when pressed. A look only
+   gives the colours of its two halves; the light and the shade are mixed from them. */
+.raised {
+  --top: var(--blue-top);
+  --base: var(--blue);
+  --light: color-mix(in srgb, var(--top), var(--white) 45%);
+  --dark: color-mix(in srgb, var(--base), var(--ink) 34%);
+  --lip: 3px;
+  --ring: 0 0 #0000;
+  border: var(--line) solid var(--ink);
+  background: linear-gradient(var(--top) 50%, var(--base) 50%) padding-box;
+  box-shadow: inset 0 3px var(--light), inset 0 -4px var(--dark), 0 var(--lip) var(--ink), var(--ring);
+}
+.raised:active {
+  --light: var(--top);
+  transform: translateY(var(--lip));
+  box-shadow: inset 0 3px var(--light), inset 0 -2px var(--dark), var(--ring);
+}
+
+/* Button with a short text. */
+.button {
+  flex: none;
+  height: 40px;
+  padding: 0 var(--gutter) var(--tiny);
+  border-radius: 10px;
+  font-size: var(--size-control);
+  font-weight: 800;
+  line-height: 20px;
+}
+
+/* Action of little weight: words only, underlined. */
+.link {
+  min-height: var(--press);
+  padding: 0 var(--tiny);
+  color: var(--pale);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+/* Keyboard focus: a white ring, itself circled in ink to stand out on a light sky. */
+:focus-visible {
+  --ring: 0 0 0 6px var(--ink);
+  outline: 3px solid var(--white);
+  outline-offset: 0;
+}
+
+/* Only for devices that can hover: on touch screens the effect would stick after a tap. */
+@media (hover: hover) {
+  .raised:hover { filter: brightness(1.07); }
+  .link:hover { color: var(--white); }
+}
+
+/* Text for screen readers only. */
+.spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.sprite { position: absolute; width: 0; height: 0; }
+
+/* Where dom.js measures texts. Long words overflow it instead of being cut. */
+.ruler {
+  position: fixed;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  width: max-content;
+  font: 400 var(--size-action)/1.05 var(--display);
+  text-align: center;
+}
+
+/* ───────────────────────── User preferences ───────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* High contrast mode of Windows: the system replaces the colours. Contours of text
+   would hide the letters, and falling symbols would disturb the reading: both go. */
+@media (forced-colors: active) {
+  .outlined { -webkit-text-stroke: 0 !important; }
+  .sky { display: none; }
+  :focus-visible { outline-color: Highlight; outline-offset: 2px; }
+}

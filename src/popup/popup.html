@@ -1,96 +1,263 @@
 <!doctype html>
+<!--
+  The whole interface: one page with three tabs (Play, Collection, Stats).
+
+  Texts are not written here: every data-i18n attribute names a message of
+  _locales/<language>/messages.json, filled in by lib/i18n.js at start-up.
+  There is no inline script or style, because the security policy of the
+  extension (see manifest.json) forbids them.
+-->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pile ou Face</title>
+  <title></title>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="coin.css">
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
+  <!--
+    Symbols, drawn once and reused with <use>. Shipping them, rather than typing
+    characters such as ★ or 🔥, makes them identical on every system.
+    currentColor is the figure; its outline is the CSS variable named "contour".
+  -->
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="cat-heads" viewBox="0 0 100 100">
+      <path fill="currentColor" stroke="var(--contour)" stroke-width="5" stroke-linejoin="round" d="M21 14 41 30Q50 28 59 30L79 14 82 52Q81 82 50 84 19 82 18 52Z"/>
+      <path fill="#f0762a" d="M45 60h10l-5 6zM26 24l9 8-8 6zM74 24l-9 8 8 6z"/>
+      <path fill="none" stroke="var(--contour)" stroke-width="3.6" stroke-linecap="round" d="M31 52q6-7 12 0M57 52q6-7 12 0M50 65v4q-5 7-10 2M50 69q5 7 10 2M8 58l16 3M8 70l16-3M92 58l-16 3M92 70l-16-3"/>
+    </symbol>
+    <symbol id="cat-tails" viewBox="0 0 100 100">
+      <path fill="none" stroke="var(--contour)" stroke-width="18" stroke-linecap="round" d="M68 80Q95 84 92 62 89 46 79 54"/>
+      <path fill="currentColor" stroke="var(--contour)" stroke-width="5" stroke-linejoin="round" d="M35 12 44 21Q50 19 56 21L65 12 67 32Q67 40 62 44 77 57 75 86H25Q23 57 38 44 33 40 33 32Z"/>
+      <path fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" d="M68 80Q95 84 92 62 89 46 79 54"/>
+      <path fill="none" stroke="var(--contour)" stroke-width="3" stroke-linecap="round" d="M50 50v14M36 85q0-11 7-14M64 85q0-11-7-14"/>
+    </symbol>
+    <symbol id="star" viewBox="0 0 100 100">
+      <path fill="currentColor" stroke="var(--contour)" stroke-width="7" stroke-linejoin="round" d="M50 9 62 37 92 40 69 60 76 90 50 74 24 90 31 60 8 40 38 37Z"/>
+    </symbol>
+    <symbol id="tiles" viewBox="0 0 100 100">
+      <path fill="currentColor" stroke="var(--contour)" stroke-width="6" stroke-linejoin="round" d="M50 6 68 24 50 42 32 24ZM50 58 68 76 50 94 32 76ZM24 32 42 50 24 68 6 50ZM76 32 94 50 76 68 58 50Z"/>
+    </symbol>
+    <symbol id="gem" viewBox="0 0 100 100">
+      <path fill="currentColor" stroke="var(--contour)" stroke-width="7" stroke-linejoin="round" d="M28 16H72L93 42 50 90 7 42Z"/>
+      <path fill="none" stroke="var(--contour)" stroke-width="4" stroke-linejoin="round" d="M7 42H93M50 16 34 42 50 90 66 42Z"/>
+    </symbol>
+    <symbol id="sparkle" viewBox="0 0 100 100">
+      <path fill="currentColor" stroke="var(--contour)" stroke-width="7" stroke-linejoin="round" d="M50 6Q57 43 94 50 57 57 50 94 43 57 6 50 43 43 50 6Z"/>
+    </symbol>
+    <symbol id="infinity" viewBox="0 0 100 100">
+      <path fill="none" stroke="var(--contour)" stroke-width="25" d="M50 50C40 32 16 28 16 50S40 68 50 50 84 28 84 50 60 68 50 50Z"/>
+      <path fill="none" stroke="currentColor" stroke-width="13" d="M50 50C40 32 16 28 16 50S40 68 50 50 84 28 84 50 60 68 50 50Z"/>
+    </symbol>
+    <symbol id="snowflake" viewBox="0 0 100 100">
+      <path fill="none" stroke="var(--contour)" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" d="M50 10V90M15.4 30 84.6 70M15.4 70 84.6 30M38 15 50 27 62 15M74.3 22.1 69.9 38.5 86.3 42.9M86.3 57.1 69.9 61.5 74.3 77.9M62 85 50 73 38 85M25.7 77.9 30.1 61.5 13.7 57.1M13.7 42.9 30.1 38.5 25.7 22.1"/>
+      <path fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M50 10V90M15.4 30 84.6 70M15.4 70 84.6 30M38 15 50 27 62 15M74.3 22.1 69.9 38.5 86.3 42.9M86.3 57.1 69.9 61.5 74.3 77.9M62 85 50 73 38 85M25.7 77.9 30.1 61.5 13.7 57.1M13.7 42.9 30.1 38.5 25.7 22.1"/>
+    </symbol>
+    <symbol id="heart" viewBox="0 0 100 100">
+      <path fill="currentColor" stroke="var(--contour)" stroke-width="7" stroke-linejoin="round" d="M50 90C20 68 7 52 7 34 7 19 18 11 30 11 39 11 47 16 50 24 53 16 61 11 70 11 82 11 93 19 93 34 93 52 80 68 50 90Z"/>
+    </symbol>
+    <symbol id="flower" viewBox="0 0 100 100">
+      <g fill="currentColor" stroke="var(--contour)" stroke-width="6">
+        <circle cx="50" cy="26" r="18"/>
+        <circle cx="72.8" cy="42.6" r="18"/>
+        <circle cx="64.1" cy="69.4" r="18"/>
+        <circle cx="35.9" cy="69.4" r="18"/>
+        <circle cx="27.2" cy="42.6" r="18"/>
+      </g>
+      <circle cx="50" cy="50" r="13" fill="var(--heart, #ffc91f)" stroke="var(--contour)" stroke-width="6"/>
+    </symbol>
+    <symbol id="sun" viewBox="0 0 100 100">
+      <path fill="none" stroke="var(--contour)" stroke-width="19" stroke-linecap="round" d="M50 10V17M78.3 21.7 73.3 26.7M90 50H83M78.3 78.3 73.3 73.3M50 90V83M21.7 78.3 26.7 73.3M10 50H17M21.7 21.7 26.7 26.7"/>
+      <path fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" d="M50 10V17M78.3 21.7 73.3 26.7M90 50H83M78.3 78.3 73.3 73.3M50 90V83M21.7 78.3 26.7 73.3M10 50H17M21.7 21.7 26.7 26.7"/>
+      <circle cx="50" cy="50" r="22" fill="currentColor" stroke="var(--contour)" stroke-width="6"/>
+    </symbol>
+    <symbol id="moon" viewBox="0 0 100 100">
+      <path fill="currentColor" stroke="var(--contour)" stroke-width="7" stroke-linejoin="round" d="M58 9A42 42 0 1 0 91 62 34 34 0 0 1 58 9Z"/>
+    </symbol>
+    <symbol id="flame" viewBox="0 0 100 100">
+      <path fill="#ff7a1a" stroke="var(--contour)" stroke-width="12" stroke-linejoin="round" paint-order="stroke" d="M54 6C58 27 83 38 83 63 83 82 69 94 50 94S17 82 17 63C17 49 27 41 31 28 38 33 41 39 43 45 50 35 54 22 54 6Z"/>
+      <path fill="#ffe45c" d="M51 52C55 62 65 65 65 76 65 84 59 89 50 89S35 84 35 76C35 67 46 62 51 52Z"/>
+    </symbol>
+  </svg>
+
+  <!-- Seasonal symbols falling behind the interface -->
+  <div class="sky" id="sky" aria-hidden="true"></div>
+
   <header class="topbar">
-    <h1 class="title">
-      <span data-i18n="extName">Pile ou Face</span>
-      <span class="season-badge" id="season-badge" hidden></span>
-    </h1>
-    <button class="icon-btn" id="sound-btn" type="button" aria-pressed="true">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/>
-        <path class="wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-        <path class="mute" d="M16 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <h1 class="title outlined" data-i18n="extName"></h1>
+    <!-- Only during a season. The browser itself opens and closes the box that it names. -->
+    <button class="tool raised" id="season" type="button" popovertarget="season-info" hidden></button>
+    <button class="tool raised" id="sound" type="button" aria-pressed="true" data-i18n-label="sound">
+      <svg viewBox="0 0 20 20" aria-hidden="true">
+        <path fill="currentColor" d="M2 7h3l5-4v14l-5-4H2z"/>
+        <path class="when-on" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M13 7.5q1.5 2.5 0 5M15.5 5q3.5 5 0 10"/>
+        <path class="when-off" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m13.5 8 4 4m0-4-4 4"/>
       </svg>
     </button>
   </header>
 
-  <nav class="tabs" role="tablist">
-    <button role="tab" id="tab-flip" aria-controls="view-flip" aria-selected="true" data-i18n="tabFlip">Lancer</button>
-    <button role="tab" id="tab-collection" aria-controls="view-collection" aria-selected="false" tabindex="-1" data-i18n="tabCollection">Collection</button>
-    <button role="tab" id="tab-stats" aria-controls="view-stats" aria-selected="false" tabindex="-1" data-i18n="tabStats">Stats</button>
+  <div class="season-info panel" id="season-info" popover>
+    <p class="season-name" id="season-name"></p>
+    <p id="season-dates"></p>
+    <p class="season-coin"><span class="coin-art" id="season-art" aria-hidden="true"></span><span id="season-coin"></span></p>
+  </div>
+
+  <nav class="tabs" role="tablist" data-i18n-label="tabs">
+    <button class="tab" id="tab-flip" type="button" role="tab" aria-controls="view-flip" aria-selected="true" data-i18n="tabFlip"></button>
+    <button class="tab" id="tab-collection" type="button" role="tab" aria-controls="view-collection" aria-selected="false" tabindex="-1">
+      <span data-i18n="tabCollection"></span>
+      <!-- A dot, as long as a new coin has not been seen -->
+      <span class="news" id="news" hidden><span class="spoken" data-i18n="newCoin"></span></span>
+    </button>
+    <button class="tab" id="tab-stats" type="button" role="tab" aria-controls="view-stats" aria-selected="false" tabindex="-1" data-i18n="tabStats"></button>
   </nav>
 
   <main>
-    <!-- Flip -->
     <section class="view" id="view-flip" role="tabpanel" aria-labelledby="tab-flip">
+      <!-- The 3D scene: how its layers fit together is explained in coin.js. It can be clicked,
+           like the button, but it is hidden from screen readers, which already have the button. -->
       <div class="stage" id="stage" aria-hidden="true">
-        <div class="particles" id="particles"></div>
-        <div class="scene">
+        <div class="effects" id="effects-back"></div>
+        <div class="scene" id="scene">
           <div class="table">
             <div class="shadow" id="shadow"></div>
             <div class="toss" id="toss">
               <div class="coin" id="coin" data-coin="gold">
-                <div class="face face--heads coin-art"><span class="glyph" id="glyph-heads"></span></div>
-                <div class="face face--tails coin-art"><span class="glyph" id="glyph-tails">1</span></div>
-                <div class="edge" id="edge"></div>
+                <div class="face face--heads coin-art" id="face-heads"></div>
+                <div class="face face--tails coin-art" id="face-tails"></div>
+                <div class="rim" id="rim"></div>
               </div>
             </div>
           </div>
         </div>
+        <div class="effects" id="effects-front"></div>
       </div>
 
-      <div class="result" aria-live="polite">
-        <p class="result-main" id="result-main">&nbsp;</p>
-        <p class="result-sub" id="result-sub">&nbsp;</p>
-      </div>
+      <p class="outcome outlined" id="outcome" data-look="pending"></p>
 
-      <p class="streak" id="streak">&nbsp;</p>
+      <!-- One box, three contents, all of the same height: the button below never moves.
+           readout.js shows one of them at a time. -->
+      <div class="readout panel">
+        <div class="progress" id="progress">
+          <p class="message" id="message"></p>
+          <div class="history" id="history" aria-hidden="true"></div>
+          <p class="next">
+            <span class="coin-art" id="next-art" aria-hidden="true"></span>
+            <span class="bar" aria-hidden="true"><i id="next-bar"></i></span>
+            <span id="next-text"></span>
+          </p>
+        </div>
 
-      <div class="history" id="history" aria-hidden="true"></div>
-
-      <button class="flip-btn" id="flip-btn" type="button" data-i18n="flipButton">Lancer</button>
-      <p class="hint" data-i18n="flipHint">ou appuie sur Espace</p>
-
-      <div class="decision" id="decision">
-        <label class="switch">
-          <input type="checkbox" id="decision-toggle">
-          <span class="switch-track" aria-hidden="true"></span>
-          <span data-i18n="decisionToggle">Mode décision</span>
-        </label>
-        <div class="decision-fields" id="decision-fields" hidden>
-          <label>
-            <span data-i18n="decisionHeadsLabel">Si Face</span>
-            <input type="text" id="decision-heads" maxlength="24" autocomplete="off" data-i18n-placeholder="decisionHeadsPlaceholder">
+        <!-- maxlength: same value as OPTION_LENGTH in lib/state.js -->
+        <div class="options" id="options" hidden>
+          <label class="field" id="field-heads">
+            <span class="field-name"><i class="dot dot--heads"></i><span data-i18n="optionHeads"></span><span class="field-left" id="left-heads"></span></span>
+            <input id="option-heads" type="text" maxlength="30" autocomplete="off" enterkeyhint="go" data-i18n-placeholder="optionHeadsExample">
           </label>
-          <label>
-            <span data-i18n="decisionTailsLabel">Si Pile</span>
-            <input type="text" id="decision-tails" maxlength="24" autocomplete="off" data-i18n-placeholder="decisionTailsPlaceholder">
+          <label class="field" id="field-tails">
+            <span class="field-name"><i class="dot dot--tails"></i><span data-i18n="optionTails"></span><span class="field-left" id="left-tails"></span></span>
+            <input id="option-tails" type="text" maxlength="30" autocomplete="off" enterkeyhint="go" data-i18n-placeholder="optionTailsExample">
           </label>
         </div>
+
+        <div class="prize" id="prize" hidden>
+          <span class="coin-art" id="prize-art" aria-hidden="true"></span>
+          <p class="prize-text">
+            <span id="prize-label"></span>
+            <span class="prize-name" id="prize-name"></span>
+            <span id="prize-reason"></span>
+          </p>
+          <button class="button raised" id="prize-view" type="button" data-i18n="view"></button>
+        </div>
       </div>
+
+      <button class="flip raised outlined" id="flip" type="button" data-i18n="flipButton"></button>
+
+      <label class="switch panel">
+        <span>
+          <span class="switch-name" data-i18n="optionsSwitch"></span>
+          <span class="switch-note" id="switch-note"></span>
+        </span>
+        <input class="switch-input" id="options-switch" type="checkbox" role="switch">
+        <span class="switch-track"></span>
+      </label>
     </section>
 
-    <!-- Collection -->
-    <section class="view" id="view-collection" role="tabpanel" aria-labelledby="tab-collection" hidden>
-      <p class="muted" data-i18n="collectionHint"></p>
-      <div class="collection" id="collection"></div>
+    <section class="view view--padded" id="view-collection" role="tabpanel" aria-labelledby="tab-collection" hidden>
+      <div class="group">
+        <h2 class="group-name" data-i18n="groupFlips"></h2>
+        <span id="count-flips"></span>
+      </div>
+      <div class="cards" id="cards-flips"></div>
+      <div class="group">
+        <h2 class="group-name" data-i18n="groupLuck"></h2>
+        <span id="count-luck"></span>
+      </div>
+      <div class="cards" id="cards-luck"></div>
     </section>
 
-    <!-- Stats -->
-    <section class="view" id="view-stats" role="tabpanel" aria-labelledby="tab-stats" hidden>
-      <dl class="stats" id="stats"></dl>
-      <button class="ghost-btn" id="reset-btn" type="button" data-i18n="statsReset">Réinitialiser</button>
+    <section class="view view--padded" id="view-stats" role="tabpanel" aria-labelledby="tab-stats" hidden>
+      <div class="stats" id="stats">
+        <div class="tile tile--wide panel">
+          <dl class="duel">
+            <div class="side"><dt class="side-name" data-i18n="heads"></dt><dd id="stat-heads"></dd></div>
+            <div class="side side--right"><dt class="side-name" data-i18n="tails"></dt><dd id="stat-tails"></dd></div>
+          </dl>
+          <div class="balance" id="balance" aria-hidden="true"><i class="balance-heads"></i><i class="balance-tails"></i></div>
+          <p id="stat-total"></p>
+        </div>
+        <dl class="tile panel">
+          <dt data-i18n="statStreak"></dt>
+          <dd class="figure" id="stat-streak"></dd>
+          <dd id="odds-streak"></dd>
+        </dl>
+        <dl class="tile panel">
+          <dt data-i18n="statBest"></dt>
+          <dd class="figure" id="stat-best"></dd>
+          <dd id="odds-best"></dd>
+        </dl>
+        <dl class="tile tile--wide panel">
+          <dt data-i18n="statLatest"></dt>
+          <dd><span class="spoken" id="latest-spoken"></span><span class="latest" id="latest" aria-hidden="true"></span></dd>
+        </dl>
+        <dl class="tile tile--wide panel">
+          <dt data-i18n="statEdges"></dt>
+          <dd class="figure" id="stat-edges"></dd>
+          <dd data-i18n="edgeOdds"></dd>
+        </dl>
+      </div>
+
+      <!-- In place of the figures: before the first flip, and right after they were erased -->
+      <div class="empty" id="empty" hidden>
+        <span class="coin-art" id="empty-art" aria-hidden="true"></span>
+        <h2 class="empty-title" id="empty-title"></h2>
+        <p id="empty-text"></p>
+        <button class="button raised" id="empty-action" type="button"></button>
+      </div>
+
+      <div class="footer">
+        <button class="link" id="reset" type="button" data-i18n="reset"></button>
+        <!-- The question takes the place of the link, but its buttons are on the other side:
+             the second click of a double-click falls on nothing. -->
+        <div class="question" id="reset-question" role="group" aria-labelledby="reset-title" hidden>
+          <span id="reset-title" data-i18n="resetQuestion"></span>
+          <button class="button raised" id="reset-keep" type="button" data-i18n="resetKeep"></button>
+          <button class="button button--danger raised" id="reset-erase" type="button" data-i18n="resetErase"></button>
+        </div>
+        <a class="link" id="help" href="https://github.com/OthmanBargach/coin-flip-firefox#readme" target="_blank" rel="noopener noreferrer" data-i18n="help"></a>
+      </div>
     </section>
   </main>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="toast panel" id="toast" role="alert"></div>
+
+  <!-- What screen readers say after a flip: one sentence, written by popup.js -->
+  <p class="spoken" id="announcer" role="status"></p>
+
+  <!-- Never visible: dom.js measures texts in it to choose their size -->
+  <div class="ruler" id="ruler" aria-hidden="true"></div>
 
   <script type="module" src="popup.js"></script>
 </body>

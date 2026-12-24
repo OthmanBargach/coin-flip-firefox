@@ -1,42 +1,46 @@
-// Thin wrapper around browser.i18n.
-// Outside the extension (local preview over http), falls back to loading
-// the messages.json files directly so the popup can be developed in any browser.
+// Texts and number formats. The texts live in _locales/<language>/messages.json;
+// the browser picks the language and falls back to English.
 
-const api = globalThis.browser?.i18n;
-let fallback = null;
-
-export async function initI18n() {
-  if (api) return;
-  const lang = (navigator.language || 'en').toLowerCase().startsWith('fr') ? 'fr' : 'en';
-  const url = new URL(`../_locales/${lang}/messages.json`, import.meta.url);
-  fallback = await (await fetch(url)).json();
+/**
+ * @param {string} key Name of a message.
+ * @param {...(string | number)} values What replaces $1, $2… in the message.
+ * @returns {string} The text, or the key itself if the message is missing.
+ */
+export function t(key, ...values) {
+  return browser.i18n.getMessage(key, values.map(String)) || key;
 }
 
-export function uiLanguage() {
-  return api ? api.getUILanguage() : navigator.language || 'en';
-}
+/** Language of the texts in use, which may differ from the browser's own. */
+export const language = t('languageCode');
 
-export function t(key, subs = []) {
-  const list = (Array.isArray(subs) ? subs : [subs]).map(String);
-  if (api) return api.getMessage(key, list) || key;
+const plurals = new Intl.PluralRules(language);
 
-  const entry = fallback?.[key];
-  if (!entry) return key;
-  return entry.message.replace(/\$([A-Za-z0-9_@]+)\$/g, (match, name) => {
-    const ph = entry.placeholders?.[name.toLowerCase()];
-    if (!ph) return match;
-    return ph.content.replace(/\$(\d)/g, (_, n) => list[n - 1] ?? '');
-  });
-}
+const plain = new Intl.NumberFormat(language);
+const compact = new Intl.NumberFormat(language, { notation: 'compact', maximumSignificantDigits: 3 });
+const percent = new Intl.NumberFormat(language, { style: 'percent', maximumFractionDigits: 0 });
 
-/** Fills every element carrying data-i18n* attributes. */
-export function applyI18n(root = document) {
-  for (const el of root.querySelectorAll('[data-i18n]')) el.textContent = t(el.dataset.i18n);
-  for (const el of root.querySelectorAll('[data-i18n-placeholder]')) el.placeholder = t(el.dataset.i18nPlaceholder);
-  for (const el of root.querySelectorAll('[data-i18n-label]')) {
-    const label = t(el.dataset.i18nLabel);
-    el.setAttribute('aria-label', label);
-    el.title = label;
-  }
-  document.documentElement.lang = uiLanguage();
+/** From these values on, numbers are shortened (131 k) so that they always fit in their place. */
+const COMPACT_FROM = 100_000;
+const COMPACT_FROM_NARROW = 10_000;
+
+/** @param {number} value */
+export const formatNumber = (value) => (value < COMPACT_FROM ? plain : compact).format(value);
+
+/** @param {number} value The same, for places where there is less room. */
+export const formatShort = (value) => (value < COMPACT_FROM_NARROW ? plain : compact).format(value);
+
+/** @param {number} ratio From 0 to 1. */
+export const formatPercent = (ratio) => percent.format(ratio);
+
+/**
+ * A text that changes with a number: "1 flip", "32 flips".
+ *
+ * @param {string} key The message exists twice, as <key>_one and <key>_other.
+ * @param {number} count Which one to use, and what replaces $1.
+ * @param {...string} values What replaces $2, $3…
+ * @returns {string}
+ */
+export function tn(key, count, ...values) {
+  const form = plurals.select(count) === 'one' ? 'one' : 'other';
+  return t(`${key}_${form}`, formatShort(count), ...values);
 }

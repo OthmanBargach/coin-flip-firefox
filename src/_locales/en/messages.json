@@ -1,238 +1,680 @@
 {
+  "languageCode": {
+    "message": "en",
+    "description": "Language tag of this file, used to format numbers. Not shown."
+  },
   "extName": {
-    "message": "Heads or Tails"
+    "message": "Heads or Tails",
+    "description": "Name of the extension."
   },
   "extShortName": {
-    "message": "Heads or Tails"
+    "message": "Heads or Tails",
+    "description": "Short name, 12 to 14 characters."
   },
   "extDescription": {
-    "message": "Flip a coin with a smooth 3D animation. Collect coins, track your streaks, and let fate decide."
+    "message": "Flip a coin with a smooth 3D animation. Collect coins, track your streaks, and let fate decide.",
+    "description": "Shown in the add-ons manager. 132 characters at most."
+  },
+  "tabs": {
+    "message": "Screens",
+    "description": "Accessible name of the bar that holds the three tabs."
   },
   "tabFlip": {
-    "message": "Flip"
+    "message": "Play",
+    "description": "Tab: flip the coin. Another word than \"flipButton\", which is on the same screen."
   },
   "tabCollection": {
-    "message": "Collection"
+    "message": "Collection",
+    "description": "Tab: the coins to collect."
   },
   "tabStats": {
-    "message": "Stats"
+    "message": "Stats",
+    "description": "Tab: the statistics."
+  },
+  "sound": {
+    "message": "Sound",
+    "description": "Accessible name of the sound button."
   },
   "soundOn": {
-    "message": "Sound on"
+    "message": "Sound on",
+    "description": "Tooltip of the sound button."
   },
   "soundOff": {
-    "message": "Sound off"
+    "message": "Sound off",
+    "description": "Tooltip of the sound button."
   },
-  "flipButton": {
-    "message": "Flip"
+  "ready": {
+    "message": "Your move!",
+    "description": "Below the coin, before the first flip."
   },
   "flipHint": {
-    "message": "or press Space"
+    "message": "or press Space",
+    "description": "Below \"ready\", on devices with a keyboard."
+  },
+  "flipHintTouch": {
+    "message": "or tap the coin",
+    "description": "The same, on touch screens."
+  },
+  "flipButton": {
+    "message": "Flip",
+    "description": "The main button."
   },
   "flipping": {
-    "message": "In the air…"
+    "message": "In the air…",
+    "description": "Below the coin, while it is flying."
+  },
+  "hurryHint": {
+    "message": "In a hurry? Press again.",
+    "description": "Below \"flipping\", during the first flips: pressing again makes the coin land at once."
+  },
+  "flipFailed": {
+    "message": "Oops, flip again!",
+    "description": "Below the coin, if something went wrong."
   },
   "heads": {
-    "message": "Heads"
+    "message": "Heads",
+    "description": "Side of the coin."
   },
   "tails": {
-    "message": "Tails"
+    "message": "Tails",
+    "description": "Side of the coin."
   },
   "edge": {
-    "message": "On the edge!"
+    "message": "On the edge!",
+    "description": "Result, once in a thousand flips. 13 characters at most, to stay big."
+  },
+  "letter_heads": {
+    "message": "H",
+    "description": "First letter of \"heads\", for the list of the latest results."
+  },
+  "letter_tails": {
+    "message": "T",
+    "description": "First letter of \"tails\". Not the same as the other two."
+  },
+  "letter_edge": {
+    "message": "E",
+    "description": "One letter for the edge. Not the same as the other two."
   },
   "edgeQuip": {
-    "message": "1 chance in 1000. Nobody will believe you."
+    "message": "1 in 1000. What are the odds?",
+    "description": "Comment on \"edge\". One line: 40 characters at most."
   },
   "quip_1": {
-    "message": "Fate has spoken."
+    "message": "Fate has spoken.",
+    "description": "Comments on a result, at random. One line: 33 characters at most."
   },
   "quip_2": {
-    "message": "No appeals."
+    "message": "No appeals.",
+    "description": "See quip_1."
   },
   "quip_3": {
-    "message": "The coin never lies."
+    "message": "The coin never lies.",
+    "description": "See quip_1."
   },
   "quip_4": {
-    "message": "It is written."
+    "message": "It is written.",
+    "description": "See quip_1."
   },
   "quip_5": {
-    "message": "Final decision."
+    "message": "Final decision.",
+    "description": "See quip_1."
   },
   "quip_6": {
-    "message": "Chance knows best."
+    "message": "Chance knows best.",
+    "description": "See quip_1."
   },
   "quip_7": {
-    "message": "You asked for it."
+    "message": "You asked for it.",
+    "description": "See quip_1."
   },
   "quip_8": {
-    "message": "Never argue with a coin."
+    "message": "Never argue with a coin.",
+    "description": "See quip_1."
   },
-  "decisionToggle": {
-    "message": "Decision mode"
-  },
-  "decisionHeadsLabel": {
-    "message": "If heads"
-  },
-  "decisionTailsLabel": {
-    "message": "If tails"
-  },
-  "decisionHeadsPlaceholder": {
-    "message": "e.g. Pizza"
-  },
-  "decisionTailsPlaceholder": {
-    "message": "e.g. Sushi"
-  },
-  "streakText": {
+  "streak": {
     "message": "$COUNT$ × $SIDE$ in a row",
+    "description": "Run in progress.",
     "placeholders": {
       "count": {
-        "content": "$1"
+        "content": "$1",
+        "example": "5"
       },
       "side": {
-        "content": "$2"
+        "content": "$2",
+        "example": "Heads"
       }
     }
   },
-  "streakOdds": {
+  "odds": {
     "message": "1 chance in $ODDS$",
+    "description": "Chances of a run.",
     "placeholders": {
       "odds": {
-        "content": "$1"
+        "content": "$1",
+        "example": "32"
       }
     }
   },
-  "historyLabel": {
-    "message": "Last flips"
-  },
-  "collectionHint": {
-    "message": "Pick an unlocked coin to use it. Coins wear out as you flip them."
-  },
-  "wear": {
-    "message": "Wear: $PCT$%",
+  "next_one": {
+    "message": "$NAME$ on your next flip",
+    "description": "The next coin to win, when one flip is left.",
     "placeholders": {
-      "pct": {
-        "content": "$1"
+      "name": {
+        "content": "$2",
+        "example": "Jade"
       }
     }
   },
-  "lockedFlips": {
-    "message": "Unlocks at $N$ flips",
+  "next_other": {
+    "message": "$NAME$ in $COUNT$ flips",
+    "description": "The next coin to win.",
     "placeholders": {
-      "n": {
-        "content": "$1"
+      "count": {
+        "content": "$1",
+        "example": "32"
+      },
+      "name": {
+        "content": "$2",
+        "example": "Jade"
       }
     }
   },
-  "lockedEdge": {
-    "message": "Land on the edge to unlock"
-  },
-  "lockedSeason": {
-    "message": "Flip during: $SEASON$",
+  "missing_one": {
+    "message": "$COUNT$ coin left to win",
+    "description": "Once flipping brings no more coins.",
     "placeholders": {
-      "season": {
-        "content": "$1"
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "missing_other": {
+    "message": "$COUNT$ coins left to win",
+    "description": "See missing_one.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "allCoins": {
+    "message": "You have them all!",
+    "description": "Once the collection is complete."
+  },
+  "optionsSwitch": {
+    "message": "Choose from two options",
+    "description": "Switch: the user writes two options, the coin chooses. One line: 27 characters at most."
+  },
+  "optionsOff": {
+    "message": "Pizza or sushi?",
+    "description": "Below \"optionsSwitch\", when it is off. One line: 34 characters at most."
+  },
+  "optionsOn": {
+    "message": "Write them above, then flip.",
+    "description": "The same, when it is on."
+  },
+  "optionHeads": {
+    "message": "If heads",
+    "description": "Label of a text field."
+  },
+  "optionTails": {
+    "message": "If tails",
+    "description": "Label of a text field."
+  },
+  "optionHeadsExample": {
+    "message": "e.g. Pizza",
+    "description": "Example in an empty field."
+  },
+  "optionTailsExample": {
+    "message": "e.g. Sushi",
+    "description": "Example in an empty field."
+  },
+  "roomLeft": {
+    "message": "$COUNT$ left",
+    "description": "Next to the label of a field: characters that can still be typed. One line: 8 characters at most.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "newCoin": {
+    "message": "New coin",
+    "description": "When a coin is won, above its name."
+  },
+  "newCoinNamed": {
+    "message": "New coin: $NAME$!",
+    "description": "The same on one line.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Jade"
+      }
+    }
+  },
+  "newCoins_one": {
+    "message": "$COUNT$ new coin",
+    "description": "When several coins are won at once.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "newCoins_other": {
+    "message": "$COUNT$ new coins",
+    "description": "See newCoins_one.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "newCoinsRest": {
+    "message": "and $NAMES$",
+    "description": "The other coins won at once, below the name of the first one.",
+    "placeholders": {
+      "names": {
+        "content": "$1",
+        "example": "Snowflake, Jade"
+      }
+    }
+  },
+  "wonFlips_one": {
+    "message": "$COUNT$ flip, well done",
+    "description": "Why a coin was won. One line: 22 characters at most.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "wonFlips_other": {
+    "message": "$COUNT$ flips, well done",
+    "description": "See wonFlips_one.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "75"
+      }
+    }
+  },
+  "wonEdge": {
+    "message": "On the edge, wow",
+    "description": "See wonFlips_one."
+  },
+  "wonSeason": {
+    "message": "Coin of the season",
+    "description": "See wonFlips_one."
+  },
+  "view": {
+    "message": "View",
+    "description": "Button: opens the collection, after \"newCoin\"."
+  },
+  "groupFlips": {
+    "message": "By flipping",
+    "description": "Title: coins won by flipping."
+  },
+  "groupLuck": {
+    "message": "Seasons and luck",
+    "description": "Title: coins won during a season, or by landing on the edge."
+  },
+  "ownedCount": {
+    "message": "$OWNED$ of $TOTAL$",
+    "description": "Coins won, in a group of the collection.",
+    "placeholders": {
+      "owned": {
+        "content": "$1",
+        "example": "3"
+      },
+      "total": {
+        "content": "$2",
+        "example": "6"
       }
     }
   },
   "inHand": {
-    "message": "In hand"
+    "message": "In hand",
+    "description": "Badge on the coin in use. One line: 9 characters at most."
   },
-  "toastUnlocked": {
-    "message": "New coin: $NAME$!",
+  "isNew": {
+    "message": "New",
+    "description": "Badge on a coin that has just been won. One line: 9 characters at most."
+  },
+  "flips_one": {
+    "message": "$COUNT$ flip",
+    "description": "On the card of a coin: how many times it was flipped.",
     "placeholders": {
-      "name": {
-        "content": "$1"
+      "count": {
+        "content": "$1",
+        "example": "1"
       }
     }
   },
-  "seasonActive": {
-    "message": "Seasonal theme: $NAME$",
+  "flips_other": {
+    "message": "$COUNT$ flips",
+    "description": "See flips_one.",
     "placeholders": {
-      "name": {
-        "content": "$1"
+      "count": {
+        "content": "$1",
+        "example": "32"
       }
     }
+  },
+  "unused": {
+    "message": "Mint",
+    "description": "The same, for a coin that was never flipped: it is in mint condition."
+  },
+  "cardToWin": {
+    "message": "$NAME$, to be won: $HOW$",
+    "description": "Card of a coin still to be won, for screen readers.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Jade"
+      },
+      "how": {
+        "content": "$2",
+        "example": "32 flips to go"
+      }
+    }
+  },
+  "toGo_one": {
+    "message": "$COUNT$ flip to go",
+    "description": "How to win a coin, on the back of its card. Three lines of 12 characters at most.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "toGo_other": {
+    "message": "$COUNT$ flips to go",
+    "description": "See toGo_one.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "32"
+      }
+    }
+  },
+  "howEdge": {
+    "message": "Land on the edge: 1 in 1000",
+    "description": "See toGo_one."
+  },
+  "how_winter": {
+    "message": "One flip from Dec 1 to Jan 6",
+    "description": "See toGo_one. Dates of the season, as in lib/seasons.js."
+  },
+  "how_valentine": {
+    "message": "One flip from Feb 7 to 14",
+    "description": "See how_winter."
+  },
+  "how_easter": {
+    "message": "One flip in Easter week",
+    "description": "See how_winter."
+  },
+  "how_summer": {
+    "message": "One flip from Jun 21 to Jul 21",
+    "description": "See how_winter."
+  },
+  "how_halloween": {
+    "message": "One flip from Oct 20 to Nov 2",
+    "description": "See how_winter."
+  },
+  "whenEdge": {
+    "message": "1 in 1000",
+    "description": "When a coin can be won, below its name. One line: 14 characters at most."
+  },
+  "when_winter": {
+    "message": "Dec 1 – Jan 6",
+    "description": "See whenEdge."
+  },
+  "when_valentine": {
+    "message": "Feb 7 – 14",
+    "description": "See whenEdge."
+  },
+  "when_easter": {
+    "message": "At Easter",
+    "description": "See whenEdge."
+  },
+  "when_summer": {
+    "message": "Early summer",
+    "description": "See whenEdge."
+  },
+  "when_halloween": {
+    "message": "At Halloween",
+    "description": "See whenEdge."
   },
   "coin_gold": {
-    "message": "Gold"
+    "message": "Gold",
+    "description": "Name of a coin. One line: 12 characters at most."
   },
   "coin_silver": {
-    "message": "Silver"
+    "message": "Silver",
+    "description": "See coin_gold."
   },
   "coin_copper": {
-    "message": "Copper"
+    "message": "Copper",
+    "description": "See coin_gold."
   },
   "coin_jade": {
-    "message": "Jade"
+    "message": "Jade",
+    "description": "See coin_gold."
   },
   "coin_obsidian": {
-    "message": "Obsidian"
+    "message": "Obsidian",
+    "description": "See coin_gold."
   },
   "coin_holo": {
-    "message": "Holographic"
-  },
-  "coin_edge": {
-    "message": "Tightrope"
+    "message": "Hologram",
+    "description": "See coin_gold."
   },
   "coin_winter": {
-    "message": "Snowflake"
-  },
-  "coin_halloween": {
-    "message": "Pumpkin"
-  },
-  "coin_easter": {
-    "message": "Chocolate"
+    "message": "Snowflake",
+    "description": "See coin_gold."
   },
   "coin_valentine": {
-    "message": "Heart"
+    "message": "Heart",
+    "description": "See coin_gold."
+  },
+  "coin_easter": {
+    "message": "Chocolate",
+    "description": "See coin_gold."
   },
   "coin_summer": {
-    "message": "Sun"
+    "message": "Sun",
+    "description": "See coin_gold."
+  },
+  "coin_halloween": {
+    "message": "Pumpkin",
+    "description": "See coin_gold."
+  },
+  "coin_edge": {
+    "message": "Tightrope",
+    "description": "See coin_gold."
+  },
+  "seasonLabel": {
+    "message": "Season: $SEASON$",
+    "description": "Tooltip and accessible name of the button next to the title.",
+    "placeholders": {
+      "season": {
+        "content": "$1",
+        "example": "Halloween"
+      }
+    }
   },
   "season_winter": {
-    "message": "Winter holidays (Dec 1 – Jan 6)"
-  },
-  "season_halloween": {
-    "message": "Halloween (Oct 20 – Nov 2)"
-  },
-  "season_easter": {
-    "message": "Easter week"
+    "message": "Winter holidays",
+    "description": "Name of a season."
   },
   "season_valentine": {
-    "message": "Valentine's (Feb 7 – 14)"
+    "message": "Valentine's Day",
+    "description": "See season_winter."
+  },
+  "season_easter": {
+    "message": "Easter",
+    "description": "See season_winter."
   },
   "season_summer": {
-    "message": "Summer (Jun 21 – Jul 21)"
+    "message": "Summer",
+    "description": "See season_winter."
   },
-  "statTotal": {
-    "message": "Flips"
+  "season_halloween": {
+    "message": "Halloween",
+    "description": "See season_winter."
   },
-  "statHeads": {
-    "message": "Heads"
+  "dates_winter": {
+    "message": "From December 1 to January 6",
+    "description": "Dates of a season, as in lib/seasons.js."
   },
-  "statTails": {
-    "message": "Tails"
+  "dates_valentine": {
+    "message": "From February 7 to 14",
+    "description": "See dates_winter."
+  },
+  "dates_easter": {
+    "message": "From the Monday before Easter to the Monday after",
+    "description": "See dates_winter."
+  },
+  "dates_summer": {
+    "message": "From June 21 to July 21",
+    "description": "See dates_winter."
+  },
+  "dates_halloween": {
+    "message": "From October 20 to November 2",
+    "description": "See dates_winter."
+  },
+  "seasonCoinToWin": {
+    "message": "$NAME$: one flip and it is yours",
+    "description": "The coin of the season, if the user does not have it yet.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Pumpkin"
+      }
+    }
+  },
+  "seasonCoinWon": {
+    "message": "$NAME$: already yours",
+    "description": "The coin of the season, once won.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Pumpkin"
+      }
+    }
+  },
+  "statTotal_one": {
+    "message": "$COUNT$ flip in all",
+    "description": "Statistic: number of flips.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "statTotal_other": {
+    "message": "$COUNT$ flips in all",
+    "description": "See statTotal_one.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "43"
+      }
+    }
+  },
+  "statStreak": {
+    "message": "Current streak",
+    "description": "Statistic: run in progress."
+  },
+  "statBest": {
+    "message": "Record",
+    "description": "Statistic: longest run."
+  },
+  "statLatest": {
+    "message": "Your latest flips",
+    "description": "Statistic: the latest results, as letters."
   },
   "statEdges": {
-    "message": "Edges"
+    "message": "Landed on the edge",
+    "description": "Statistic: how many times the coin landed on its edge."
   },
-  "statCurrentStreak": {
-    "message": "Current streak"
+  "never": {
+    "message": "Never",
+    "description": "Value of \"statEdges\", for zero."
   },
-  "statBestStreak": {
-    "message": "Best streak"
+  "times_one": {
+    "message": "Once",
+    "description": "Value of \"statEdges\"."
   },
-  "statCoins": {
-    "message": "Coins collected"
+  "times_other": {
+    "message": "$COUNT$ times",
+    "description": "See times_one.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
   },
-  "statsReset": {
-    "message": "Reset stats"
+  "edgeOdds": {
+    "message": "1 chance in 1000 on each flip",
+    "description": "Below \"statEdges\"."
   },
-  "statsResetConfirm": {
-    "message": "Click again to confirm (your collection is kept)"
+  "emptyTitle": {
+    "message": "Flip your first coin",
+    "description": "In the Stats tab, before the first flip."
   },
-  "statsResetDone": {
-    "message": "Stats reset"
+  "emptyText": {
+    "message": "Your streaks and records will show up here.",
+    "description": "See emptyTitle."
+  },
+  "reset": {
+    "message": "Reset stats",
+    "description": "Link. The collection is not affected."
+  },
+  "resetQuestion": {
+    "message": "Erase your stats?",
+    "description": "In place of \"reset\", with the two buttons below. One line: 19 characters at most."
+  },
+  "resetKeep": {
+    "message": "Keep",
+    "description": "Button: changes nothing."
+  },
+  "resetErase": {
+    "message": "Erase",
+    "description": "Button: erases the statistics."
+  },
+  "erasedTitle": {
+    "message": "Stats erased",
+    "description": "In the Stats tab, after \"resetErase\"."
+  },
+  "erasedText": {
+    "message": "Your coins are still there.",
+    "description": "See erasedTitle."
+  },
+  "undo": {
+    "message": "Undo",
+    "description": "Button: brings the statistics back."
+  },
+  "help": {
+    "message": "Help and code",
+    "description": "Link to the page of the project on GitHub."
+  },
+  "saveFailed": {
+    "message": "Could not save your progress",
+    "description": "Message, if the storage is full or broken."
+  },
+  "startFailed": {
+    "message": "Something went wrong. Reopen the popup.",
+    "description": "Message, if the popup could not start."
   }
 }

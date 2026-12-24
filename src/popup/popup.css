@@ -1,527 +1,468 @@
-/* ───────────────────────── Tokens ───────────────────────── */
-:root {
-  --bg: #f7f5f0;
-  --surface: #ffffff;
-  --text: #1f1d1a;
-  --muted: #706a61;
-  --border: #e5e0d6;
-  --accent: #c58a1e;
-  --accent-text: #ffffff;
-  --heads-dot: #d9a83a;
-  --tails-dot: #8a857c;
+/* Layout of the interface, from top to bottom.
 
-  --coin: 132px;
-  --thickness: 10px;
-  --radius: 14px;
-  color-scheme: light dark;
-}
+   Heights in the popup (564px): header 52, tabs 40, then for the Play tab the stage
+   (all the room left), outcome 52, readout 86, button 72, switch 60, margin 14.
+   Every part but the stage has a fixed height, whatever its text and whatever it
+   shows: nothing moves when the coin is flipped, nor when an option is turned on. */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #18171b;
-    --surface: #232229;
-    --text: #f2efe9;
-    --muted: #a29d94;
-    --border: #35333c;
-    --accent: #e2b24a;
-    --accent-text: #1d1606;
-    --heads-dot: #e2b24a;
-    --tails-dot: #8d8894;
-  }
-}
+/* ───────────────────────── Header and tabs ───────────────────────── */
 
-/* Seasonal accents */
-body[data-season="winter"] { --accent: #3f85d0; --accent-text: #fff; }
-body[data-season="valentine"] { --accent: #d94f75; --accent-text: #fff; }
-body[data-season="easter"] { --accent: #8b5a3a; --accent-text: #fff; }
-body[data-season="summer"] { --accent: #e09312; --accent-text: #fff; }
-body[data-season="halloween"] { --accent: #e06d14; --accent-text: #fff; }
-@media (prefers-color-scheme: dark) {
-  body[data-season="winter"] { --accent: #7db3ef; --accent-text: #0b1a2b; }
-  body[data-season="valentine"] { --accent: #f08aa6; --accent-text: #2b0a14; }
-  body[data-season="easter"] { --accent: #d3a27c; --accent-text: #24140a; }
-  body[data-season="summer"] { --accent: #f4bf45; --accent-text: #241703; }
-  body[data-season="halloween"] { --accent: #f39243; --accent-text: #241002; }
-}
-
-/* ───────────────────────── Base ───────────────────────── */
-* { box-sizing: border-box; }
-
-html, body { margin: 0; }
-
-body {
-  width: 340px;
-  background: var(--bg);
-  color: var(--text);
-  font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  -webkit-font-smoothing: antialiased;
-}
-
-button { font: inherit; color: inherit; cursor: pointer; }
-button:disabled { cursor: default; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-[hidden] { display: none !important; }
-.muted { color: var(--muted); margin: 0 0 12px; font-size: 13px; }
-
-/* ───────────────────────── Header & tabs ───────────────────────── */
 .topbar {
   display: flex;
+  flex: none;
   align-items: center;
-  justify-content: space-between;
-  padding: 12px 14px 8px;
+  gap: var(--medium);
+  height: 52px;
+  padding: 0 var(--gutter);
 }
+.title { flex: 1; font-size: var(--size-title); line-height: 28px; text-shadow: 0 2px var(--ink); }
 
-.title {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.season-badge { color: var(--accent); font-size: 14px; }
-
-.icon-btn {
-  width: 32px;
-  height: 32px;
+/* Small square button holding a picture. */
+.tool {
   display: grid;
+  flex: none;
   place-items: center;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: var(--muted);
+  width: calc(var(--press) + 2px);
+  height: var(--press);
+  border-radius: 10px;
 }
-.icon-btn:hover { background: var(--surface); color: var(--text); }
-.icon-btn svg { width: 20px; height: 20px; }
-.icon-btn .mute { display: none; }
-.icon-btn[aria-pressed="false"] .wave { display: none; }
-.icon-btn[aria-pressed="false"] .mute { display: inline; }
+.tool svg { width: 20px; height: 20px; }
+.tool[aria-pressed="false"] { --top: color-mix(in srgb, var(--slate), var(--white) 14%); --base: var(--slate); }
+.tool[aria-pressed="true"] .when-off,
+.tool[aria-pressed="false"] .when-on { display: none; }
 
 .tabs {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2px;
-  margin: 0 14px;
-  padding: 3px;
-  border-radius: 10px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-}
-.tabs button {
-  border: 0;
-  border-radius: 7px;
-  padding: 6px 0;
-  background: transparent;
-  color: var(--muted);
-  font-weight: 600;
-  font-size: 13px;
-}
-.tabs button[aria-selected="true"] { background: var(--accent); color: var(--accent-text); }
-
-.view { padding: 8px 14px 16px; }
-
-/* ───────────────────────── Stage & 3D coin ───────────────────────── */
-.stage {
-  position: relative;
-  height: 210px;
-  margin: 0 -14px;
-  background: radial-gradient(ellipse 60% 55% at 50% 68%,
-    color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%);
-  transition: background 0.6s;
-}
-.stage.is-edge {
-  background: radial-gradient(ellipse 60% 60% at 50% 62%,
-    color-mix(in srgb, var(--accent) 45%, transparent), transparent 72%);
-}
-
-.scene {
-  position: absolute;
-  inset: 0;
-  perspective: 760px;
-  perspective-origin: 50% 35%;
-}
-
-.table {
-  position: absolute;
-  left: 50%;
-  top: 64%;
-  width: 0;
-  height: 0;
-  transform-style: preserve-3d;
-  transform: rotateX(30deg);
-}
-
-.shadow,
-.toss {
-  position: absolute;
-  width: var(--coin);
-  height: var(--coin);
-  left: calc(var(--coin) / -2);
-  top: calc(var(--coin) / -2);
-}
-
-.shadow {
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(0 0 0 / 0.38), rgb(0 0 0 / 0.16) 65%, transparent);
-  opacity: 0.55;
-}
-
-.toss {
-  transform-style: preserve-3d;
-  transform: translate3d(0, 0, calc(var(--thickness) / 2));
-}
-
-.coin {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  transform-style: preserve-3d;
-  transform: rotateZ(0deg) rotateX(0deg);
-}
-
-.face {
-  position: absolute;
-  inset: 0;
-  backface-visibility: hidden;
-}
-.face.coin-art { position: absolute; }
-.face--heads { transform: translateZ(calc(var(--thickness) / 2)); }
-.face--tails { transform: rotateX(180deg) translateZ(calc(var(--thickness) / 2)); }
-
-.edge {
-  position: absolute;
-  inset: 0;
-  transform-style: preserve-3d;
-}
-.edge .seg {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  height: var(--thickness);
-  background:
-    repeating-linear-gradient(90deg, rgb(0 0 0 / 0.22) 0 1px, transparent 1px 3px),
-    linear-gradient(var(--m2), var(--m3));
-}
-
-/* ───────────────────────── Coin art (shared by the coin and the collection) ───────────────────────── */
-.coin-art {
-  --wear: 0;
-  font-size: var(--coin);
-  width: 1em;
-  height: 1em;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  position: relative;
-  overflow: hidden;
-  background:
-    radial-gradient(circle at 30% 25%, rgb(255 255 255 / 0.6), transparent 42%),
-    var(--face-bg, radial-gradient(circle at 42% 38%, var(--m1), var(--m2) 58%, var(--m3)));
-  box-shadow:
-    inset 0 0 0 0.035em var(--m2),
-    inset 0 0 0 0.045em var(--m3),
-    inset 0 0 0 0.075em var(--m1),
-    inset 0 0 0 0.085em var(--m3),
-    inset 0.02em 0.03em 0.06em rgb(255 255 255 / 0.35),
-    inset -0.02em -0.03em 0.06em rgb(0 0 0 / 0.25);
-  filter: saturate(calc(1 - var(--wear) * 0.5)) brightness(calc(1 - var(--wear) * 0.12));
-}
-
-/* beaded inner ring */
-.coin-art::before {
-  content: "";
-  position: absolute;
-  inset: 0.12em;
-  border-radius: 50%;
-  border: 0.016em dotted color-mix(in srgb, var(--ink) 70%, transparent);
-  opacity: calc(0.8 - var(--wear) * 0.5);
-}
-
-/* patina / scratches that grow with use */
-.coin-art::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.25 0 0 0 0 0.2 0 0 0 0 0.12 0 0 0 1.4 -0.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3Cpath d='M20 60 L70 40 M90 120 L140 95 M40 130 L60 100 M100 30 L120 70' stroke='%23000' stroke-opacity='.5' stroke-width='.8'/%3E%3C/svg%3E");
-  background-size: cover;
-  mix-blend-mode: multiply;
-  opacity: calc(var(--wear) * 0.75);
-  pointer-events: none;
-}
-
-.glyph {
-  position: relative;
-  z-index: 1;
-  font-size: 0.44em;
-  line-height: 1;
-  font-weight: 800;
-  font-family: Georgia, "Times New Roman", serif;
-  color: var(--ink);
-  text-shadow:
-    -0.02em -0.02em 0 rgb(255 255 255 / calc(0.5 - var(--wear) * 0.35)),
-    0.025em 0.025em 0 rgb(0 0 0 / calc(0.28 - var(--wear) * 0.18));
-  user-select: none;
-}
-
-.glyph.is-text {
-  font-family: system-ui, sans-serif;
-  font-weight: 800;
-  max-width: 78%;
-  text-align: center;
-  overflow-wrap: anywhere;
-  line-height: 1.05;
-}
-
-/* Palettes: m1 highlight, m2 body, m3 shade, ink emboss colour */
-[data-coin="gold"]      { --m1: #fff1b8; --m2: #e5b84c; --m3: #9c6a12; --ink: #8a5c0c; }
-[data-coin="silver"]    { --m1: #ffffff; --m2: #c8ccd3; --m3: #7b818b; --ink: #646a74; }
-[data-coin="copper"]    { --m1: #ffd2b0; --m2: #cd7a45; --m3: #7d3a17; --ink: #6e3313; }
-[data-coin="jade"]      { --m1: #d8f7e6; --m2: #56b386; --m3: #1f5c40; --ink: #1d5a3d; }
-[data-coin="obsidian"]  { --m1: #8a8fa3; --m2: #2c2e38; --m3: #0d0e13; --ink: #c3c8ff; }
-[data-coin="holo"]      { --m1: #ffffff; --m2: #c7ceea; --m3: #8d86c9; --ink: #5d52a8;
-  --face-bg: conic-gradient(from 30deg, #ffb3ba, #ffdfba, #ffffba, #baffc9, #bae1ff, #d9baff, #ffb3ba); }
-[data-coin="edge"]      { --m1: #f3e1ff; --m2: #9b6bd6; --m3: #4a2477; --ink: #3d1d66; }
-[data-coin="winter"]    { --m1: #f2fbff; --m2: #a9d3f2; --m3: #3f79b4; --ink: #2f6aa5; }
-[data-coin="valentine"] { --m1: #ffe3ea; --m2: #f08aa4; --m3: #a3304f; --ink: #96284a; }
-[data-coin="easter"]    { --m1: #d9a77f; --m2: #7b4a2d; --m3: #3b2112; --ink: #2e190d; }
-[data-coin="summer"]    { --m1: #fff4c2; --m2: #f5c13d; --m3: #c26d0c; --ink: #b0600a; }
-[data-coin="halloween"] { --m1: #ffd9a8; --m2: #f08a24; --m3: #8a3d06; --ink: #4a1d02; }
-
-/* ───────────────────────── Seasonal particles ───────────────────────── */
-.particles {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-.particles span {
-  position: absolute;
-  top: -20px;
-  color: var(--accent);
-  opacity: 0;
-  animation: fall linear infinite;
-}
-@keyframes fall {
-  0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
-  10% { opacity: var(--o, 0.5); }
-  85% { opacity: var(--o, 0.5); }
-  100% { transform: translate3d(var(--drift, 20px), 240px, 0) rotate(200deg); opacity: 0; }
-}
-
-/* ───────────────────────── Result, streak, history ───────────────────────── */
-.result { text-align: center; min-height: 52px; }
-.result p { margin: 0; }
-.result-main {
-  font-size: 22px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  overflow-wrap: anywhere;
-}
-.result-main.is-pending { color: var(--muted); font-weight: 600; font-size: 16px; }
-.result-sub { color: var(--muted); font-size: 13px; }
-.result.pop .result-main { animation: pop 0.35s cubic-bezier(.3, 1.6, .5, 1); }
-@keyframes pop { from { transform: scale(0.85); opacity: 0; } to { transform: none; opacity: 1; } }
-
-.streak {
-  text-align: center;
-  font-size: 13px;
-  font-weight: 600;
-  margin: 6px 0 8px;
-  min-height: 18px;
-}
-.streak .odds { color: var(--muted); font-weight: 500; }
-.streak.hot { color: var(--accent); }
-
-.history {
-  display: flex;
-  justify-content: center;
-  gap: 4px;
-  min-height: 10px;
-  margin-bottom: 12px;
-}
-.history i {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  display: block;
-}
-.history .heads { background: var(--heads-dot); }
-.history .tails { border: 2px solid var(--tails-dot); }
-.history .edge { background: var(--accent); transform: rotate(45deg); border-radius: 2px; }
-
-.flip-btn {
-  display: block;
-  width: 100%;
-  padding: 12px;
-  border: 0;
-  border-radius: 12px;
-  background: var(--accent);
-  color: var(--accent-text);
-  font-weight: 700;
-  font-size: 16px;
-  box-shadow: 0 2px 0 color-mix(in srgb, var(--accent) 60%, black);
-  transition: transform 0.08s, filter 0.2s;
-}
-.flip-btn:hover:not(:disabled) { filter: brightness(1.06); }
-.flip-btn:active:not(:disabled) { transform: translateY(1px); box-shadow: none; }
-.flip-btn:disabled { filter: saturate(0.4) opacity(0.7); }
-
-.hint { margin: 6px 0 0; text-align: center; color: var(--muted); font-size: 12px; }
-
-/* ───────────────────────── Decision mode ───────────────────────── */
-.decision {
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px solid var(--border);
-}
-
-.switch {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 600;
-  cursor: pointer;
-  user-select: none;
-}
-.switch input { position: absolute; opacity: 0; pointer-events: none; }
-.switch-track {
-  width: 34px;
-  height: 20px;
-  border-radius: 10px;
-  background: var(--border);
-  position: relative;
-  transition: background 0.2s;
   flex: none;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--line);
+  margin: 0 var(--gutter);
+  padding: var(--line);
+  border: var(--line) solid var(--ink);
+  border-radius: 14px;
+  background: var(--navy) padding-box;
 }
-.switch-track::after {
-  content: "";
+/* Radius of the box, minus its border and padding: the two curves stay parallel. */
+.tab {
+  position: relative;
+  height: 28px;
+  padding-bottom: var(--tiny);           /* centres the text above the shade */
+  border-radius: 8px;
+  color: var(--pale);
+  font-size: var(--size-control);
+  font-weight: 800;
+  line-height: 20px;
+}
+.tab[aria-selected="true"] {
+  color: var(--ink);
+  background: linear-gradient(var(--gold-top) 50%, var(--gold) 50%);
+  box-shadow:
+    inset 0 2px color-mix(in srgb, var(--gold-top), var(--white) 45%),
+    inset 0 -3px color-mix(in srgb, var(--gold), var(--ink) 25%);
+}
+@media (hover: hover) {
+  .tab[aria-selected="false"]:hover { color: var(--white); background: rgb(255 255 255 / 0.14); }
+}
+.news {
   position: absolute;
-  top: 2px;
-  left: 2px;
+  top: -7px;
+  right: 1px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--pink) padding-box;
+}
+
+/* ───────────────────────── Season ───────────────────────── */
+
+/* A popover: the browser shows it above everything, and closes it on the next click elsewhere. */
+.season-info {
+  inset: 49px var(--gutter) auto auto;
+  width: 250px;
+  margin: 0;
+  padding: var(--large) var(--gutter);
+  color: var(--white);
+}
+.season-name { font: 400 var(--size-title)/26px var(--display); }
+.season-coin { display: flex; align-items: center; gap: var(--medium); margin-top: var(--medium); }
+.season-coin .coin-art { flex: none; font-size: 40px; }
+
+/* ───────────────────────── Views ───────────────────────── */
+
+main { display: flex; flex: 1; }
+.view {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;                       /* lets the content shrink with the window */
+  padding: 0 var(--gutter) var(--gutter);
+}
+.view--padded { padding-top: var(--medium); }
+
+/* Takes the room left. Nothing is cut at the top: the coin may fly over the tabs. */
+.stage { flex: 1; min-height: 150px; margin: 0 calc(-1 * var(--gutter)); overflow-x: clip; cursor: pointer; }
+
+/* ───────────────────────── Outcome ───────────────────────── */
+
+/* The answer: the biggest word of the popup, and no box, which would look like a button.
+   Its size is chosen by readout.js, so that long options fit too. */
+.outcome {
+  display: grid;
+  flex: none;
+  place-items: center;
+  height: 50px;
+  margin-bottom: var(--tiny);
+  font-size: var(--size-action);
+  line-height: 1.05;
+  text-align: center;
+  text-shadow: 0 3px var(--ink);
+  overflow-wrap: anywhere;
+  -webkit-text-stroke-width: calc(2px + 0.11em); /* thinner around smaller letters, or it would fill them */
+}
+.outcome[data-look="heads"] { color: var(--heads); }
+.outcome[data-look="tails"] { color: var(--tails); }
+.outcome[data-look="edge"]  { color: var(--edge); }
+
+/* ───────────────────────── Readout ───────────────────────── */
+
+.readout { flex: none; display: grid; height: 86px; }
+
+/* Three lines of a fixed height, even when one has nothing to say. */
+.progress {
+  display: grid;
+  grid-template-rows: 18px 20px 22px;
+  align-content: center;
+  gap: var(--small);
+  padding: 0 var(--large);
+}
+/* A little wider than the other lines: a long run, with its odds, takes all the room. */
+.message { margin: 0 calc(-1 * var(--small)); overflow: hidden; text-align: center; white-space: nowrap; text-overflow: ellipsis; }
+.message .is-hot { color: var(--sun); }
+.message .odds { color: var(--pale); white-space: pre; }
+.flame {
+  --contour: var(--ink);
   width: 16px;
   height: 16px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
-  transition: transform 0.2s;
+  margin-right: var(--small);
+  overflow: visible;
+  vertical-align: -2px;
 }
-.switch input:checked + .switch-track { background: var(--accent); }
-.switch input:checked + .switch-track::after { transform: translateX(14px); }
-.switch input:focus-visible + .switch-track { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-.decision-fields {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-top: 10px;
+/* 18 results: 17 × 12 + 17 × 2 + 20 = 258px, which still fits a screen 320px wide.
+   The latest one is larger and ringed; the slots not filled yet are empty holes. */
+.history { display: flex; align-items: center; justify-content: center; gap: var(--tiny); }
+.dot { flex: none; width: 12px; height: 12px; border: 2px solid var(--ink); border-radius: 50%; background: var(--well) padding-box; }
+.dot--heads { background: var(--heads) padding-box; }
+.dot--tails { background: var(--tails) padding-box; }
+.dot--edge { border-radius: 3px; background: var(--edge) padding-box; rotate: 45deg; scale: 0.85; }
+.dot--empty { border-color: transparent; }
+.dot.is-latest { width: 16px; height: 16px; margin: 0 var(--tiny); box-shadow: 0 0 0 2px var(--white); }
+
+.next { display: flex; align-items: center; gap: var(--medium); white-space: nowrap; }
+.next .coin-art { flex: none; font-size: 22px; }
+.bar {
+  flex: 1;
+  height: 12px;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: var(--well) padding-box;
 }
-.decision-fields label { display: grid; gap: 4px; font-size: 12px; color: var(--muted); }
-.decision-fields input {
+.bar i { display: block; width: var(--filled, 0%); height: 100%; border-radius: 4px; background: var(--sun); }
+
+/* The two options, in place of the progress. */
+.options { display: grid; grid-template-columns: 1fr 1fr; align-content: center; gap: var(--medium); padding: 0 var(--large); }
+.field { display: grid; gap: var(--small); min-width: 0; }
+.field-name { display: flex; align-items: center; gap: var(--medium); }
+.field-left { flex: 1; color: var(--pale); text-align: end; }
+.field-left.is-full { color: var(--sun); }
+.field input {
   width: 100%;
-  padding: 7px 9px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--surface);
-  color: var(--text);
-  font: inherit;
+  height: 38px;
+  padding: 0 var(--medium);
+  border: var(--line) solid var(--ink);
+  border-radius: 10px;
+  background: var(--cream) padding-box;
+  color: var(--ink);
+  font-size: var(--size-control);
 }
-.decision-fields input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+.field input::placeholder { color: color-mix(in srgb, var(--ink), var(--cream) 32%); opacity: 1; font-weight: 600; }
+.field input:focus { outline: 3px solid var(--sun); outline-offset: 0; }
+/* The option that was drawn. Its label says so too, for those who do not see the colour. */
+.field.is-chosen .field-name { color: var(--sun); }
+.field.is-chosen input { background: color-mix(in srgb, var(--cream), var(--sun) 60%) padding-box; }
+
+/* A coin has just been won. */
+.readout.is-won { background: var(--gold-top) padding-box; color: var(--ink); }
+.prize { display: flex; align-items: center; gap: var(--large); padding: 0 var(--large); }
+.prize .coin-art { flex: none; font-size: 56px; }
+.prize-text { flex: 1; min-width: 0; line-height: 17px; white-space: nowrap; }
+.prize-text > span { display: block; }
+.prize-name { font: 400 var(--size-action)/28px var(--display); }
+.prize .button { color: var(--white); }
+
+/* ───────────────────────── Flip button ───────────────────────── */
+
+.flip {
+  --top: var(--green-top);
+  --base: var(--green);
+  --lip: 4px;
+  flex: none;
+  height: 52px;
+  margin: var(--medium) 0 calc(var(--medium) + var(--lip)); /* the lip is outside of the box */
+  padding-bottom: var(--tiny);
+  border-radius: 14px;
+  font-size: var(--size-action);
+  line-height: 30px;
+  text-shadow: 0 2px var(--ink);
+}
+/* While the coin is in the air, the button stays pushed in. */
+.flip.is-down {
+  transform: translateY(var(--lip));
+  box-shadow: inset 0 3px var(--light), inset 0 -2px var(--dark), var(--ring);
+}
+
+/* ───────────────────────── Switch ───────────────────────── */
+
+/* The real checkbox covers the whole row, invisible: it keeps its native behaviour
+   for the mouse, the keyboard and screen readers, and the track only shows its state. */
+.switch {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--small);
+  height: 60px;
+  padding: 0 var(--large);
+  cursor: pointer;
+}
+.switch-name, .switch-note { display: block; white-space: nowrap; }
+.switch-name { font-size: var(--size-control); font-weight: 800; line-height: 20px; }
+.switch-note { color: var(--pale); }
+.switch-note.is-hot { color: var(--sun); }
+.switch-input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+
+/* The track and the knob are both drawn in the same 44 × 24 box, which has no border
+   of its own: they share its edges exactly, whatever the zoom or the pixel density.
+   The knob is moved with "left", not with a transform: a transform is drawn apart, and
+   would be rounded to another pixel than the track at some zoom levels. */
+.switch-track { position: relative; flex: none; width: 44px; height: 24px; }
+.switch-track::before, .switch-track::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  border: var(--line) solid var(--ink);
+  border-radius: 12px;
+}
+.switch-track::before {
+  width: 100%;
+  background: var(--slate) padding-box;
+  box-shadow: inset 0 3px rgb(0 0 0 / 0.2);
+}
+.switch-track::after {
+  width: 24px;
+  background: var(--white) padding-box;
+  box-shadow: inset 0 -3px color-mix(in srgb, var(--white), var(--slate) 38%);
+}
+/* Slides only under the user's hand: not when the popup opens with the mode already on.
+   No bounce either, which would push the knob out of its track. */
+.switch:is(:hover, :focus-within) .switch-track::before { transition: background-color 0.2s; }
+.switch:is(:hover, :focus-within) .switch-track::after { transition: left 0.2s ease-out; }
+.switch-input:checked + .switch-track::before { background-color: var(--green); }
+.switch-input:checked + .switch-track::after { left: 20px; }
+.switch-input:focus-visible + .switch-track {
+  border-radius: 12px;
+  outline: 3px solid var(--white);
+  box-shadow: 0 0 0 6px var(--ink);
+}
 
 /* ───────────────────────── Collection ───────────────────────── */
-.collection {
+
+.group { display: flex; align-items: baseline; justify-content: space-between; height: 28px; padding: 0 var(--tiny); }
+.cards + .group { margin-top: var(--medium); }
+.group-name { font: 400 var(--size-title)/24px var(--display); }
+
+/* The cards are a whole number of pixels wide; what is left goes between them. */
+.cards {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  grid-template-columns: repeat(3, round(down, (100% - 2 * var(--medium)) / 3, 1px));
+  justify-content: space-between;
+  row-gap: var(--medium);
 }
-.coin-card {
+.card {
+  position: relative;
   display: grid;
   justify-items: center;
-  gap: 4px;
-  padding: 10px 4px 8px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-  text-align: center;
-  position: relative;
+  align-content: start;
+  min-width: 0;
+  height: 92px;
+  padding-top: var(--small);
+  border-radius: 14px;
+  line-height: 16px;
 }
-.coin-card:hover:not(:disabled) { border-color: var(--accent); }
-.coin-card[aria-pressed="true"] {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent) inset;
+.card[aria-pressed="true"] { --top: var(--gold-top); --base: var(--gold); color: var(--ink); }
+.card .coin-art { font-size: 44px; }
+.card-name { font-weight: 800; }
+.card-note { max-width: 100%; overflow: hidden; font-weight: 600; white-space: nowrap; text-overflow: ellipsis; }
+.card .bar { flex: none; width: 72px; height: 10px; margin-top: var(--small); }
+
+/* Still to be won: a dark slot, with the silhouette of the coin. */
+.card.is-locked {
+  border: var(--line) solid var(--ink);
+  background: var(--navy) padding-box;
+  box-shadow: var(--ring);
 }
-.coin-card .coin-art { font-size: 52px; }
-.coin-card .name { font-weight: 700; font-size: 12px; }
-.coin-card .meta { font-size: 10.5px; color: var(--muted); line-height: 1.25; min-height: 26px; }
-.coin-card .badge {
+.card.is-locked .card-name { color: var(--pale); }
+.card.is-locked .coin-art {
+  --m1: color-mix(in srgb, var(--navy), var(--white) 28%);
+  --m2: color-mix(in srgb, var(--navy), var(--white) 20%);
+  --m3: color-mix(in srgb, var(--navy), var(--white) 13%);
+  --m4: var(--well);
+  --fig: var(--well);
+  --heart: var(--well);
+  --rim: linear-gradient(var(--m1), var(--m2) 50%, var(--m3));
+}
+.card.has-bar .coin-art { font-size: 34px; }
+/* Turned over, it says how. */
+.card-how { display: grid; place-items: center; height: 62px; padding: 0 var(--small); color: var(--sun); line-height: 17px; text-wrap: balance; }
+
+.card-badge {
   position: absolute;
-  top: 5px;
-  right: 5px;
-  font-size: 9.5px;
-  font-weight: 700;
-  padding: 1px 5px;
-  border-radius: 6px;
-  background: var(--accent);
-  color: var(--accent-text);
+  top: -6px;
+  right: -5px;
+  padding: 0 var(--small);
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--ink) padding-box;
+  color: var(--white);
+  line-height: 16px;
 }
-.coin-card:disabled .coin-art { filter: grayscale(1) brightness(0.75) opacity(0.35); }
-.coin-card:disabled .glyph { visibility: hidden; }
-.coin-card:disabled .coin-art::before { content: "?"; inset: 0; border: 0; display: grid; place-items: center; font: 800 0.4em system-ui; color: #fff; opacity: 1; }
+.card-badge.is-new { background: var(--pink) padding-box; color: var(--ink); }
 
-/* ───────────────────────── Stats ───────────────────────── */
-.stats {
+/* ───────────────────────── Statistics ───────────────────────── */
+
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: var(--medium); }
+.tile { display: grid; justify-items: center; align-content: center; min-width: 0; padding: var(--medium) var(--small); white-space: nowrap; }
+.tile--wide { grid-column: 1 / -1; }
+.tile dt:not(.side-name) { color: var(--pale); }
+.figure { display: flex; align-items: baseline; gap: var(--medium); font: 400 var(--size-action)/30px var(--display); }
+/* line-height: 1, or the smaller text would make its tile taller than its neighbour. */
+.figure small { color: var(--sun); font: 800 var(--size-control)/1 var(--reading); }
+
+/* Heads against tails */
+.duel { display: flex; justify-content: space-between; width: 100%; padding: 0 var(--medium); }
+.side { display: flex; align-items: baseline; gap: var(--medium); }
+.side--right { flex-direction: row-reverse; }
+.side-name { font: 400 var(--size-title)/26px var(--display); }
+.balance {
+  display: flex;
+  gap: var(--line);
+  width: calc(100% - 2 * var(--medium));
+  height: 24px;
+  margin: var(--small) 0 var(--medium);
+  overflow: hidden;
+  border: var(--line) solid var(--ink);
+  border-radius: 12px;
+  background: var(--ink);
+}
+.balance-heads { width: var(--heads-share, 50%); background: var(--heads); }
+.balance-tails { flex: 1; background: var(--tails); }
+
+/* The latest results, as letters: colour is not the only difference. */
+.latest { display: flex; gap: var(--tiny); margin-top: var(--small); }
+.letter {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin: 0 0 14px;
+  place-items: center;
+  width: 24px;
+  height: 26px;
+  border: 2px solid var(--ink);
+  border-radius: 7px;
+  color: var(--ink);
+  font-weight: 800;
+  line-height: 1;
 }
-.stats div {
-  padding: 10px 12px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-}
-.stats dt { font-size: 12px; color: var(--muted); }
-.stats dd { margin: 2px 0 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
-.stats dd small { font-size: 12px; font-weight: 600; color: var(--muted); margin-left: 4px; }
-.stats .wide { grid-column: 1 / -1; }
+.letter--heads { background: var(--heads) padding-box; }
+.letter--tails { background: var(--tails) padding-box; }
+.letter--edge { background: var(--edge) padding-box; }
+.letter.is-latest { margin-left: var(--small); box-shadow: 0 0 0 2px var(--white); }
 
-.ghost-btn {
-  width: 100%;
-  padding: 9px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: transparent;
-  color: var(--muted);
-  font-weight: 600;
+.empty {
+  display: grid;
+  flex: 1;
+  justify-items: center;
+  align-content: center;
+  gap: var(--medium);
+  text-align: center;
 }
-.ghost-btn:hover { color: var(--text); border-color: var(--muted); }
-.ghost-btn.confirm { color: #c2361f; border-color: #c2361f; }
+.empty .coin-art { margin-bottom: var(--medium); font-size: 96px; }
+.empty-title { font: 400 var(--size-title)/26px var(--display); }
+.empty .button { margin-top: var(--large); }
 
-/* ───────────────────────── Toast ───────────────────────── */
+.footer { display: flex; align-items: center; gap: var(--medium); height: 48px; margin: auto 0 calc(-1 * var(--medium)); }
+.footer a { margin-left: auto; line-height: var(--press); }
+.question { display: flex; flex: 1; align-items: center; gap: var(--medium); }
+.question span { flex: 1; }
+.button--danger { --top: color-mix(in srgb, var(--red), var(--heads) 14%); --base: var(--red); }
+
+/* ───────────────────────── Messages ───────────────────────── */
+
+/* Only when something went wrong: everything else is said where it happens. */
 .toast {
   position: fixed;
+  bottom: var(--gutter);
   left: 50%;
-  bottom: 14px;
-  transform: translate(-50%, 20px);
-  padding: 8px 14px;
-  border-radius: 10px;
-  background: var(--text);
-  color: var(--bg);
-  font-weight: 600;
-  font-size: 13px;
-  white-space: nowrap;
+  z-index: 1;
+  width: max-content;
+  max-width: min(312px, 100% - 2 * var(--gutter));
+  padding: var(--large);
+  background: var(--red) padding-box;
+  text-align: center;
+  text-wrap: balance;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.25s, transform 0.25s;
+  transform: translate(-50%, 16px);
+  transition: opacity 0.2s, transform 0.2s;
 }
-.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
 
-/* ───────────────────────── Reduced motion ───────────────────────── */
-@media (prefers-reduced-motion: reduce) {
-  .particles { display: none; }
-  .result.pop .result-main { animation: none; }
-  .toast, .switch-track, .switch-track::after, .stage { transition: none; }
+/* ───────────────────────── Full page ───────────────────────── */
+
+/* On phones, whatever is pressed is at least 48px high. */
+.is-page .topbar { height: 64px; }
+.is-page .tab { height: 48px; }
+.is-page .season-info { top: 61px; }
+.is-page .button { height: 48px; }
+.is-page .readout { height: 96px; }
+.is-page .field input { height: 48px; }
+.is-page .footer { height: 60px; }
+
+/* Larger coins where there is room for them. */
+@media (min-height: 700px) {
+  .is-page .stage { --zoom: 1.35; }
+  .is-page .card { height: 122px; padding-top: var(--medium); }
+  .is-page .card .coin-art { font-size: 68px; }
+  .is-page .card.has-bar .coin-art { font-size: 58px; }
+  .is-page .card-how { height: 88px; }
+}
+
+/* The narrowest phones: the longest texts need a little help. */
+@media (max-width: 339px) {
+  .card-name, .card-note { letter-spacing: -0.3px; }
+  .duel { padding: 0 var(--tiny); }
+  .switch { padding: 0 var(--medium); }
+  .flame { display: none; }
+}
+
+/* ───────────────────────── High contrast ───────────────────────── */
+
+/* Backgrounds are replaced by the system: states must be shown by something else. */
+@media (forced-colors: active) {
+  .tab[aria-selected="true"], .card[aria-pressed="true"] { outline: 3px solid Highlight; outline-offset: -3px; }
+  .switch-track::after { background: ButtonText; }
+  .switch-input:checked + .switch-track::before { background-color: Highlight; }
+  .coin, .coin-art, .dot, .bar, .balance, .letter, .news { forced-color-adjust: none; }
 }

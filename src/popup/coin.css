@@ -1,0 +1,233 @@
+/* The coin: its 3D scene, what is struck on it, the palettes, and the effects around it. */
+
+/* ───────────────────────── Scene ───────────────────────── */
+
+.stage {
+  --rest-x: 50%;                      /* where the centre of the coin rests */
+  --rest-y: 58%;
+  --zoom: 1;                          /* enlarges the whole scene, on the screens of phones */
+  position: relative;
+}
+
+.scene, .effects {
+  position: absolute;
+  inset: 0;
+  scale: var(--zoom);
+  transform-origin: var(--rest-x) var(--rest-y);
+}
+.effects { pointer-events: none; }
+
+.scene {
+  perspective: 760px;
+  perspective-origin: 50% 35%;
+}
+
+/* The nodes below have no thickness of their own: preserve-3d makes them share one 3D space. */
+.table, .toss, .coin, .rim { transform-style: preserve-3d; }
+
+.table {
+  position: absolute;
+  left: var(--rest-x);
+  top: var(--rest-y);
+  transform: rotateX(32deg);
+}
+
+.shadow, .toss {
+  position: absolute;
+  top: calc(var(--coin) / -2);
+  left: calc(var(--coin) / -2);
+  width: var(--coin);
+  height: var(--coin);
+}
+.shadow {
+  border-radius: 50%;
+  background: rgb(12 18 70);
+  opacity: 0.45;
+}
+.toss { transform: translateZ(calc(var(--thickness) / 2)); }
+
+.coin, .rim { position: absolute; inset: 0; }
+
+.face.coin-art { position: absolute; inset: 0; backface-visibility: hidden; }
+.face--heads { transform: translateZ(calc(var(--thickness) / 2)); }
+.face--tails { transform: rotateX(180deg) translateZ(calc(var(--thickness) / 2)); }
+
+/* One flat piece of the rim, turned upright and pushed to the edge of the coin.
+   coin.js gives each one its angle and its shade, and the rim their number. */
+.segment {
+  --width: calc(var(--coin) * 3.1416 / var(--segments) + 0.8px); /* 0.8px: no gap between two pieces */
+  position: absolute;
+  top: calc(50% - var(--thickness) / 2);
+  left: calc(50% - var(--width) / 2);
+  width: var(--width);
+  height: var(--thickness);
+  transform: rotateZ(var(--angle)) translateY(calc(var(--coin) / 2 - 0.8px)) rotateX(90deg);
+  background:
+    linear-gradient(var(--ink) 3px, transparent 3px calc(100% - 3px), var(--ink) calc(100% - 3px)),
+    linear-gradient(rgb(0 0 0 / var(--shade)) 0 0),
+    linear-gradient(90deg, var(--m4) 3px, transparent 3px),
+    var(--m3);
+}
+
+/* ───────────────────────── Coin art ───────────────────────── */
+
+/* Shared by the 3D coin and by the cards of the collection. Sizes are in em, 1em
+   being the diameter of the coin, so that it can be drawn at any size. */
+.coin-art {
+  --wear: 0;                          /* 0: new, 1: fully worn (set by the scripts) */
+  --contour: var(--m4);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 1em;
+  height: 1em;
+  overflow: hidden;
+  border-radius: 50%;
+  background: url("shine.svg") center / 100%, var(--rim, linear-gradient(var(--m1), var(--m2) 50%, var(--m3)));
+  box-shadow: inset 0 0 0 max(2px, 0.027em) var(--ink);
+  font-size: var(--coin);
+  line-height: 1;
+  filter: saturate(calc(1 - var(--wear) * 0.45)) brightness(calc(1 - var(--wear) * 0.1));
+}
+
+/* Recessed centre. */
+.coin-art::before {
+  content: "";
+  position: absolute;
+  inset: 0.125em;
+  border-radius: 50%;
+  background: linear-gradient(var(--m3), var(--m2));
+  box-shadow: 0 0 0 0.014em var(--m4), inset 0 0.035em var(--m4), 0 0.02em 0 0.012em rgb(255 255 255 / 0.4);
+}
+
+/* Scratches, more visible as the coin wears out. */
+.coin-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("scratches.svg") center / 100%;
+  opacity: calc(var(--wear) * 0.85);
+}
+
+/* What is struck on a side: a symbol, a digit, or a text typed by the user. */
+.emblem {
+  z-index: 1;
+  width: 0.62em;
+  height: 0.62em;
+  overflow: visible;
+  color: var(--fig);
+  filter: drop-shadow(0 0.03em 0 var(--m4));
+}
+.digit, .face-text {
+  z-index: 1;
+  color: var(--fig);
+  font-family: var(--display);
+  font-weight: 400;
+  paint-order: stroke fill;
+  user-select: none;
+}
+.digit {
+  font-size: 0.5em;
+  -webkit-text-stroke: 0.14em var(--m4);
+  text-shadow: 0 0.06em var(--m4);
+}
+/* Its size is chosen by coin.js; the width is the one it measures with. */
+.face-text {
+  max-width: 84px;
+  line-height: 1.05;
+  text-align: center;
+  overflow-wrap: anywhere;
+  -webkit-text-stroke: 4px var(--m4);
+}
+
+/* Palettes. m1: highlight, m2: body, m3: shade, m4: contour, fig: raised figure.
+   The coins themselves are listed in lib/coins.js. */
+[data-coin="gold"]      { --m1: #fff27a; --m2: #ffc91f; --m3: #f08a12; --m4: #8f4206; --fig: #ffefa8; }
+[data-coin="silver"]    { --m1: #ffffff; --m2: #cfdcf0; --m3: #8fa5c9; --m4: #44557c; --fig: #ffffff; }
+[data-coin="copper"]    { --m1: #ffc89b; --m2: #ee8a4e; --m3: #bd5527; --m4: #692410; --fig: #ffdcbd; }
+[data-coin="jade"]      { --m1: #b9ffd2; --m2: #41d18b; --m3: #17935f; --m4: #0a4c37; --fig: #dcffe6; }
+[data-coin="obsidian"]  { --m1: #8b92bd; --m2: #4d5376; --m3: #2f3350; --m4: #14162a; --fig: #ccd4ff; }
+[data-coin="holo"]      { --m1: #ffffff; --m2: #b9a6ff; --m3: #7c6be0; --m4: #3c2f8e; --fig: #ffffff;
+  --rim: conic-gradient(from 30deg, #ff8fa3, #ffd08a, #fff59a, #9affb5, #8fd8ff, #cda0ff, #ff8fa3); }
+[data-coin="edge"]      { --m1: #f0c8ff; --m2: #b35cf0; --m3: #7a2fbd; --m4: #3b1068; --fig: #ffe45c; }
+[data-coin="winter"]    { --m1: #f4fdff; --m2: #9adcff; --m3: #4a9fe0; --m4: #1b4c8c; --fig: #ffffff; }
+[data-coin="valentine"] { --m1: #ffdbe6; --m2: #ff7fa3; --m3: #db3c6c; --m4: #7c1239; --fig: #fff0f4; }
+[data-coin="easter"]    { --m1: #e0ab7f; --m2: #a3633b; --m3: #713c20; --m4: #371809; --fig: #ffe0bd; }
+[data-coin="summer"]    { --m1: #fffbb0; --m2: #ffd83a; --m3: #ff9d1c; --m4: #a14604; --fig: #ffffff; }
+[data-coin="halloween"] { --m1: #ffcf85; --m2: #ff8c1f; --m3: #cc4e0a; --m4: #4e1a3d; --fig: #ffe9a8; }
+
+/* ───────────────────────── Effects ───────────────────────── */
+
+/* Shockwave and stars of the impact, animated by effects.js and invisible the rest of the time. */
+.ring, .spark {
+  position: absolute;
+  top: calc(var(--rest-y) + 6px);
+  left: var(--rest-x);
+  opacity: 0;
+}
+.ring {
+  width: 150px;
+  height: 126px;
+  margin: -63px 0 0 -75px;
+  border: 7px solid #fff;
+  border-radius: 50%;
+}
+.spark {
+  width: var(--size);
+  height: var(--size);
+  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+  background: var(--color);
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+}
+
+/* Golden rays behind a coin that landed on its edge, and behind all the texts around it.
+   They turn for a moment, then stay. */
+.stage::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: var(--rest-y);
+  left: var(--rest-x);
+  width: 300px;
+  height: 300px;
+  margin: -150px 0 0 -150px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(rgb(255 226 92 / 0.95) 0 12deg, rgb(255 160 40 / 0.25) 12deg 24deg);
+  mask: radial-gradient(closest-side, #000 25%, transparent);
+  opacity: 0;
+  scale: var(--zoom);
+  transform: scale(0.4);
+  transition: opacity 0.3s, transform 0.5s cubic-bezier(.3, 1.6, .5, 1);
+}
+.stage.is-edge::before {
+  opacity: 1;
+  transform: none;
+  animation: turn 5s ease-out;
+}
+@keyframes turn { from { rotate: -120deg; } }
+
+/* Seasonal symbols: a shower of four seconds, then the sky is still again. Nothing on
+   this page moves on its own for longer, because it would draw the eye away from the
+   texts. effects.js draws the place, the size and the path of each symbol. */
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+/* Hidden, not removed: the shower goes on and ends as usual. */
+html:not([data-view="flip"]) .sky { visibility: hidden; }
+.falling {
+  --contour: transparent;
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: var(--size);
+  height: var(--size);
+  opacity: 0;
+  animation: fall 4s linear;
+}
+@keyframes fall {
+  15%, 70% { opacity: var(--opacity); }
+  100% { transform: translate(var(--drift), 300px) rotate(200deg); }
+}

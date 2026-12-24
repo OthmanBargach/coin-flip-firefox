@@ -1,238 +1,680 @@
 {
+  "languageCode": {
+    "message": "fr",
+    "description": "Language tag of this file, used to format numbers. Not shown."
+  },
   "extName": {
-    "message": "Pile ou Face"
+    "message": "Pile ou Face",
+    "description": "Name of the extension."
   },
   "extShortName": {
-    "message": "Pile ou Face"
+    "message": "Pile ou Face",
+    "description": "Short name, 12 to 14 characters."
   },
   "extDescription": {
-    "message": "Lancez une pièce avec une animation 3D soignée. Collectionnez des pièces, suivez vos séries et laissez le destin décider."
+    "message": "Lance une pièce avec une animation 3D soignée. Collectionne des pièces, suis tes séries et laisse le destin décider.",
+    "description": "Shown in the add-ons manager. 132 characters at most."
+  },
+  "tabs": {
+    "message": "Écrans",
+    "description": "Accessible name of the bar that holds the three tabs."
   },
   "tabFlip": {
-    "message": "Lancer"
+    "message": "Jouer",
+    "description": "Tab: flip the coin. Another word than \"flipButton\", which is on the same screen."
   },
   "tabCollection": {
-    "message": "Collection"
+    "message": "Collection",
+    "description": "Tab: the coins to collect."
   },
   "tabStats": {
-    "message": "Stats"
+    "message": "Stats",
+    "description": "Tab: the statistics."
+  },
+  "sound": {
+    "message": "Son",
+    "description": "Accessible name of the sound button."
   },
   "soundOn": {
-    "message": "Son activé"
+    "message": "Son activé",
+    "description": "Tooltip of the sound button."
   },
   "soundOff": {
-    "message": "Son coupé"
+    "message": "Son coupé",
+    "description": "Tooltip of the sound button."
   },
-  "flipButton": {
-    "message": "Lancer"
+  "ready": {
+    "message": "À toi de jouer !",
+    "description": "Below the coin, before the first flip."
   },
   "flipHint": {
-    "message": "ou appuie sur Espace"
+    "message": "ou appuie sur Espace",
+    "description": "Below \"ready\", on devices with a keyboard."
+  },
+  "flipHintTouch": {
+    "message": "ou touche la pièce",
+    "description": "The same, on touch screens."
+  },
+  "flipButton": {
+    "message": "Lancer",
+    "description": "The main button."
   },
   "flipping": {
-    "message": "En l'air…"
+    "message": "En l'air…",
+    "description": "Below the coin, while it is flying."
+  },
+  "hurryHint": {
+    "message": "Pressé ? Appuie encore.",
+    "description": "Below \"flipping\", during the first flips: pressing again makes the coin land at once."
+  },
+  "flipFailed": {
+    "message": "Oups, relance !",
+    "description": "Below the coin, if something went wrong."
   },
   "heads": {
-    "message": "Face"
+    "message": "Face",
+    "description": "Side of the coin."
   },
   "tails": {
-    "message": "Pile"
+    "message": "Pile",
+    "description": "Side of the coin."
   },
   "edge": {
-    "message": "Sur la tranche !"
+    "message": "La tranche !",
+    "description": "Result, once in a thousand flips. 13 characters at most, to stay big."
+  },
+  "letter_heads": {
+    "message": "F",
+    "description": "First letter of \"heads\", for the list of the latest results."
+  },
+  "letter_tails": {
+    "message": "P",
+    "description": "First letter of \"tails\". Not the same as the other two."
+  },
+  "letter_edge": {
+    "message": "T",
+    "description": "One letter for the edge. Not the same as the other two."
   },
   "edgeQuip": {
-    "message": "Une chance sur 1000. Personne ne va te croire."
+    "message": "1 sur 1000. Personne ne te croira.",
+    "description": "Comment on \"edge\". One line: 40 characters at most."
   },
   "quip_1": {
-    "message": "Le destin a parlé."
+    "message": "Le destin a parlé.",
+    "description": "Comments on a result, at random. One line: 33 characters at most."
   },
   "quip_2": {
-    "message": "Pas de recours possible."
+    "message": "Pas de recours possible.",
+    "description": "See quip_1."
   },
   "quip_3": {
-    "message": "La pièce ne ment jamais."
+    "message": "La pièce ne ment jamais.",
+    "description": "See quip_1."
   },
   "quip_4": {
-    "message": "C'est écrit."
+    "message": "C'est écrit.",
+    "description": "See quip_1."
   },
   "quip_5": {
-    "message": "Décision irrévocable."
+    "message": "Décision irrévocable.",
+    "description": "See quip_1."
   },
   "quip_6": {
-    "message": "Le hasard fait bien les choses."
+    "message": "Le hasard fait bien les choses.",
+    "description": "See quip_1."
   },
   "quip_7": {
-    "message": "Tu l'as voulu, tu l'as eu."
+    "message": "Tu l'as voulu, tu l'as eu.",
+    "description": "See quip_1."
   },
   "quip_8": {
-    "message": "On ne discute pas avec une pièce."
+    "message": "On ne discute pas avec une pièce.",
+    "description": "See quip_1."
   },
-  "decisionToggle": {
-    "message": "Mode décision"
-  },
-  "decisionHeadsLabel": {
-    "message": "Si Face"
-  },
-  "decisionTailsLabel": {
-    "message": "Si Pile"
-  },
-  "decisionHeadsPlaceholder": {
-    "message": "ex. Pizza"
-  },
-  "decisionTailsPlaceholder": {
-    "message": "ex. Sushi"
-  },
-  "streakText": {
+  "streak": {
     "message": "$COUNT$ × $SIDE$ d'affilée",
+    "description": "Run in progress.",
     "placeholders": {
       "count": {
-        "content": "$1"
+        "content": "$1",
+        "example": "5"
       },
       "side": {
-        "content": "$2"
+        "content": "$2",
+        "example": "Heads"
       }
     }
   },
-  "streakOdds": {
+  "odds": {
     "message": "1 chance sur $ODDS$",
+    "description": "Chances of a run.",
     "placeholders": {
       "odds": {
-        "content": "$1"
+        "content": "$1",
+        "example": "32"
       }
     }
   },
-  "historyLabel": {
-    "message": "Derniers lancers"
-  },
-  "collectionHint": {
-    "message": "Choisis une pièce débloquée pour l'utiliser. Les pièces s'usent à force d'être lancées."
-  },
-  "wear": {
-    "message": "Usure : $PCT$ %",
+  "next_one": {
+    "message": "$NAME$ au prochain lancer",
+    "description": "The next coin to win, when one flip is left.",
     "placeholders": {
-      "pct": {
-        "content": "$1"
+      "name": {
+        "content": "$2",
+        "example": "Jade"
       }
     }
   },
-  "lockedFlips": {
-    "message": "Débloquée à $N$ lancers",
+  "next_other": {
+    "message": "$NAME$ dans $COUNT$ lancers",
+    "description": "The next coin to win.",
     "placeholders": {
-      "n": {
-        "content": "$1"
+      "count": {
+        "content": "$1",
+        "example": "32"
+      },
+      "name": {
+        "content": "$2",
+        "example": "Jade"
       }
     }
   },
-  "lockedEdge": {
-    "message": "Tombe sur la tranche pour la débloquer"
-  },
-  "lockedSeason": {
-    "message": "Lance pendant : $SEASON$",
+  "missing_one": {
+    "message": "Encore $COUNT$ pièce à gagner",
+    "description": "Once flipping brings no more coins.",
     "placeholders": {
-      "season": {
-        "content": "$1"
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "missing_other": {
+    "message": "Encore $COUNT$ pièces à gagner",
+    "description": "See missing_one.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "allCoins": {
+    "message": "Tu as toutes les pièces !",
+    "description": "Once the collection is complete."
+  },
+  "optionsSwitch": {
+    "message": "Choisir entre deux options",
+    "description": "Switch: the user writes two options, the coin chooses. One line: 27 characters at most."
+  },
+  "optionsOff": {
+    "message": "Pizza ou sushi ?",
+    "description": "Below \"optionsSwitch\", when it is off. One line: 34 characters at most."
+  },
+  "optionsOn": {
+    "message": "Écris-les au-dessus, puis lance.",
+    "description": "The same, when it is on."
+  },
+  "optionHeads": {
+    "message": "Si Face",
+    "description": "Label of a text field."
+  },
+  "optionTails": {
+    "message": "Si Pile",
+    "description": "Label of a text field."
+  },
+  "optionHeadsExample": {
+    "message": "ex. Pizza",
+    "description": "Example in an empty field."
+  },
+  "optionTailsExample": {
+    "message": "ex. Sushi",
+    "description": "Example in an empty field."
+  },
+  "roomLeft": {
+    "message": "reste $COUNT$",
+    "description": "Next to the label of a field: characters that can still be typed. One line: 8 characters at most.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "newCoin": {
+    "message": "Nouvelle pièce",
+    "description": "When a coin is won, above its name."
+  },
+  "newCoinNamed": {
+    "message": "Nouvelle pièce : $NAME$ !",
+    "description": "The same on one line.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Jade"
+      }
+    }
+  },
+  "newCoins_one": {
+    "message": "$COUNT$ nouvelle pièce",
+    "description": "When several coins are won at once.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "newCoins_other": {
+    "message": "$COUNT$ nouvelles pièces",
+    "description": "See newCoins_one.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "newCoinsRest": {
+    "message": "et $NAMES$",
+    "description": "The other coins won at once, below the name of the first one.",
+    "placeholders": {
+      "names": {
+        "content": "$1",
+        "example": "Snowflake, Jade"
+      }
+    }
+  },
+  "wonFlips_one": {
+    "message": "$COUNT$ lancer, bravo",
+    "description": "Why a coin was won. One line: 22 characters at most.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "wonFlips_other": {
+    "message": "$COUNT$ lancers, bravo",
+    "description": "See wonFlips_one.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "75"
+      }
+    }
+  },
+  "wonEdge": {
+    "message": "Sur la tranche, bravo",
+    "description": "See wonFlips_one."
+  },
+  "wonSeason": {
+    "message": "Pièce de saison",
+    "description": "See wonFlips_one."
+  },
+  "view": {
+    "message": "Voir",
+    "description": "Button: opens the collection, after \"newCoin\"."
+  },
+  "groupFlips": {
+    "message": "En lançant",
+    "description": "Title: coins won by flipping."
+  },
+  "groupLuck": {
+    "message": "Saisons et chance",
+    "description": "Title: coins won during a season, or by landing on the edge."
+  },
+  "ownedCount": {
+    "message": "$OWNED$ sur $TOTAL$",
+    "description": "Coins won, in a group of the collection.",
+    "placeholders": {
+      "owned": {
+        "content": "$1",
+        "example": "3"
+      },
+      "total": {
+        "content": "$2",
+        "example": "6"
       }
     }
   },
   "inHand": {
-    "message": "En main"
+    "message": "En main",
+    "description": "Badge on the coin in use. One line: 9 characters at most."
   },
-  "toastUnlocked": {
-    "message": "Nouvelle pièce : $NAME$ !",
+  "isNew": {
+    "message": "Nouveau",
+    "description": "Badge on a coin that has just been won. One line: 9 characters at most."
+  },
+  "flips_one": {
+    "message": "$COUNT$ lancer",
+    "description": "On the card of a coin: how many times it was flipped.",
     "placeholders": {
-      "name": {
-        "content": "$1"
+      "count": {
+        "content": "$1",
+        "example": "1"
       }
     }
   },
-  "seasonActive": {
-    "message": "Thème de saison : $NAME$",
+  "flips_other": {
+    "message": "$COUNT$ lancers",
+    "description": "See flips_one.",
     "placeholders": {
-      "name": {
-        "content": "$1"
+      "count": {
+        "content": "$1",
+        "example": "32"
       }
     }
+  },
+  "unused": {
+    "message": "Neuve",
+    "description": "The same, for a coin that was never flipped: it is in mint condition."
+  },
+  "cardToWin": {
+    "message": "$NAME$, à gagner : $HOW$",
+    "description": "Card of a coin still to be won, for screen readers.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Jade"
+      },
+      "how": {
+        "content": "$2",
+        "example": "32 flips to go"
+      }
+    }
+  },
+  "toGo_one": {
+    "message": "Encore $COUNT$ lancer",
+    "description": "How to win a coin, on the back of its card. Three lines of 12 characters at most.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "toGo_other": {
+    "message": "Encore $COUNT$ lancers",
+    "description": "See toGo_one.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "32"
+      }
+    }
+  },
+  "howEdge": {
+    "message": "Tombe sur la tranche",
+    "description": "See toGo_one."
+  },
+  "how_winter": {
+    "message": "Un lancer du 1er déc. au 6 janv.",
+    "description": "See toGo_one. Dates of the season, as in lib/seasons.js."
+  },
+  "how_valentine": {
+    "message": "Un lancer du 7 au 14 février",
+    "description": "See how_winter."
+  },
+  "how_easter": {
+    "message": "Un lancer la semaine de Pâques",
+    "description": "See how_winter."
+  },
+  "how_summer": {
+    "message": "Un lancer du 21 juin au 21 juil.",
+    "description": "See how_winter."
+  },
+  "how_halloween": {
+    "message": "Un lancer du 20 oct. au 2 nov.",
+    "description": "See how_winter."
+  },
+  "whenEdge": {
+    "message": "1 sur 1000",
+    "description": "When a coin can be won, below its name. One line: 14 characters at most."
+  },
+  "when_winter": {
+    "message": "Aux fêtes",
+    "description": "See whenEdge."
+  },
+  "when_valentine": {
+    "message": "7 – 14 février",
+    "description": "See whenEdge."
+  },
+  "when_easter": {
+    "message": "À Pâques",
+    "description": "See whenEdge."
+  },
+  "when_summer": {
+    "message": "Début d'été",
+    "description": "See whenEdge."
+  },
+  "when_halloween": {
+    "message": "À Halloween",
+    "description": "See whenEdge."
   },
   "coin_gold": {
-    "message": "Or"
+    "message": "Or",
+    "description": "Name of a coin. One line: 12 characters at most."
   },
   "coin_silver": {
-    "message": "Argent"
+    "message": "Argent",
+    "description": "See coin_gold."
   },
   "coin_copper": {
-    "message": "Cuivre"
+    "message": "Cuivre",
+    "description": "See coin_gold."
   },
   "coin_jade": {
-    "message": "Jade"
+    "message": "Jade",
+    "description": "See coin_gold."
   },
   "coin_obsidian": {
-    "message": "Obsidienne"
+    "message": "Obsidienne",
+    "description": "See coin_gold."
   },
   "coin_holo": {
-    "message": "Holographique"
-  },
-  "coin_edge": {
-    "message": "Funambule"
+    "message": "Hologramme",
+    "description": "See coin_gold."
   },
   "coin_winter": {
-    "message": "Flocon"
-  },
-  "coin_halloween": {
-    "message": "Citrouille"
-  },
-  "coin_easter": {
-    "message": "Chocolat"
+    "message": "Flocon",
+    "description": "See coin_gold."
   },
   "coin_valentine": {
-    "message": "Cœur"
+    "message": "Cœur",
+    "description": "See coin_gold."
+  },
+  "coin_easter": {
+    "message": "Chocolat",
+    "description": "See coin_gold."
   },
   "coin_summer": {
-    "message": "Soleil"
+    "message": "Soleil",
+    "description": "See coin_gold."
+  },
+  "coin_halloween": {
+    "message": "Citrouille",
+    "description": "See coin_gold."
+  },
+  "coin_edge": {
+    "message": "Funambule",
+    "description": "See coin_gold."
+  },
+  "seasonLabel": {
+    "message": "Saison : $SEASON$",
+    "description": "Tooltip and accessible name of the button next to the title.",
+    "placeholders": {
+      "season": {
+        "content": "$1",
+        "example": "Halloween"
+      }
+    }
   },
   "season_winter": {
-    "message": "Fêtes d'hiver (1er déc. – 6 janv.)"
-  },
-  "season_halloween": {
-    "message": "Halloween (20 oct. – 2 nov.)"
-  },
-  "season_easter": {
-    "message": "Semaine de Pâques"
+    "message": "Fêtes d'hiver",
+    "description": "Name of a season."
   },
   "season_valentine": {
-    "message": "Saint-Valentin (7 – 14 févr.)"
+    "message": "Saint-Valentin",
+    "description": "See season_winter."
+  },
+  "season_easter": {
+    "message": "Pâques",
+    "description": "See season_winter."
   },
   "season_summer": {
-    "message": "Été (21 juin – 21 juil.)"
+    "message": "Été",
+    "description": "See season_winter."
   },
-  "statTotal": {
-    "message": "Lancers"
+  "season_halloween": {
+    "message": "Halloween",
+    "description": "See season_winter."
   },
-  "statHeads": {
-    "message": "Face"
+  "dates_winter": {
+    "message": "Du 1er décembre au 6 janvier",
+    "description": "Dates of a season, as in lib/seasons.js."
   },
-  "statTails": {
-    "message": "Pile"
+  "dates_valentine": {
+    "message": "Du 7 au 14 février",
+    "description": "See dates_winter."
+  },
+  "dates_easter": {
+    "message": "Du lundi avant Pâques au lundi de Pâques",
+    "description": "See dates_winter."
+  },
+  "dates_summer": {
+    "message": "Du 21 juin au 21 juillet",
+    "description": "See dates_winter."
+  },
+  "dates_halloween": {
+    "message": "Du 20 octobre au 2 novembre",
+    "description": "See dates_winter."
+  },
+  "seasonCoinToWin": {
+    "message": "$NAME$ : un lancer et la pièce est à toi",
+    "description": "The coin of the season, if the user does not have it yet.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Pumpkin"
+      }
+    }
+  },
+  "seasonCoinWon": {
+    "message": "$NAME$ : déjà dans ta collection",
+    "description": "The coin of the season, once won.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Pumpkin"
+      }
+    }
+  },
+  "statTotal_one": {
+    "message": "$COUNT$ lancer en tout",
+    "description": "Statistic: number of flips.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "statTotal_other": {
+    "message": "$COUNT$ lancers en tout",
+    "description": "See statTotal_one.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "43"
+      }
+    }
+  },
+  "statStreak": {
+    "message": "Série en cours",
+    "description": "Statistic: run in progress."
+  },
+  "statBest": {
+    "message": "Record",
+    "description": "Statistic: longest run."
+  },
+  "statLatest": {
+    "message": "Tes derniers lancers",
+    "description": "Statistic: the latest results, as letters."
   },
   "statEdges": {
-    "message": "Tranches"
+    "message": "Tombée sur la tranche",
+    "description": "Statistic: how many times the coin landed on its edge."
   },
-  "statCurrentStreak": {
-    "message": "Série en cours"
+  "never": {
+    "message": "Jamais",
+    "description": "Value of \"statEdges\", for zero."
   },
-  "statBestStreak": {
-    "message": "Meilleure série"
+  "times_one": {
+    "message": "Une fois",
+    "description": "Value of \"statEdges\"."
   },
-  "statCoins": {
-    "message": "Pièces collectionnées"
+  "times_other": {
+    "message": "$COUNT$ fois",
+    "description": "See times_one.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
   },
-  "statsReset": {
-    "message": "Réinitialiser les stats"
+  "edgeOdds": {
+    "message": "1 chance sur 1000 à chaque lancer",
+    "description": "Below \"statEdges\"."
   },
-  "statsResetConfirm": {
-    "message": "Clique encore pour confirmer (la collection est conservée)"
+  "emptyTitle": {
+    "message": "Lance ta première pièce",
+    "description": "In the Stats tab, before the first flip."
   },
-  "statsResetDone": {
-    "message": "Stats réinitialisées"
+  "emptyText": {
+    "message": "Tes séries et tes records s'afficheront ici.",
+    "description": "See emptyTitle."
+  },
+  "reset": {
+    "message": "Réinitialiser les stats",
+    "description": "Link. The collection is not affected."
+  },
+  "resetQuestion": {
+    "message": "Effacer tes stats ?",
+    "description": "In place of \"reset\", with the two buttons below. One line: 19 characters at most."
+  },
+  "resetKeep": {
+    "message": "Garder",
+    "description": "Button: changes nothing."
+  },
+  "resetErase": {
+    "message": "Effacer",
+    "description": "Button: erases the statistics."
+  },
+  "erasedTitle": {
+    "message": "Stats effacées",
+    "description": "In the Stats tab, after \"resetErase\"."
+  },
+  "erasedText": {
+    "message": "Tes pièces sont toujours là.",
+    "description": "See erasedTitle."
+  },
+  "undo": {
+    "message": "Annuler",
+    "description": "Button: brings the statistics back."
+  },
+  "help": {
+    "message": "Aide et code",
+    "description": "Link to the page of the project on GitHub."
+  },
+  "saveFailed": {
+    "message": "Impossible d'enregistrer ta progression",
+    "description": "Message, if the storage is full or broken."
+  },
+  "startFailed": {
+    "message": "Un problème est survenu. Rouvre l'extension.",
+    "description": "Message, if the popup could not start."
   }
 }

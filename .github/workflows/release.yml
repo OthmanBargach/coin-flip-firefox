@@ -1,41 +1,44 @@
 name: Release
 
-# Push a tag like v0.2.0 (matching "version" in src/manifest.json) to
-# build, submit the new version to addons.mozilla.org and create a GitHub release.
+# Push a tag such as v0.2.0, matching "version" in src/manifest.json, to check and build
+# the extension, submit it to addons.mozilla.org, and publish a GitHub release.
+
 on:
   push:
     tags: ['v*']
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   release:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # to create the GitHub release, and nothing else
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      # Actions are pinned to a commit: a version tag can be moved to other code, a commit cannot.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: 22
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
 
-      - name: Check tag matches manifest version
-        run: |
-          MANIFEST_VERSION=$(node -p "require('./src/manifest.json').version")
-          if [ "v$MANIFEST_VERSION" != "$GITHUB_REF_NAME" ]; then
-            echo "Tag $GITHUB_REF_NAME does not match manifest version $MANIFEST_VERSION"; exit 1
-          fi
+      - name: Check that the tag matches the version of the manifest
+        run: test "$GITHUB_REF_NAME" = "v$(jq -r .version src/manifest.json)"
 
-      - run: npm install --no-audit --no-fund
-      - run: npm run lint
-      - run: npm run build
+      - run: npm ci --ignore-scripts --no-fund
+      - run: npm run check
 
+      # web-ext reads the keys from these variables: they never appear on a command line.
       - name: Submit to addons.mozilla.org
-        run: npx web-ext sign --channel=listed --api-key="$AMO_JWT_ISSUER" --api-secret="$AMO_JWT_SECRET" --approval-timeout=0
+        run: npx web-ext sign --channel=listed --approval-timeout=0
         env:
-          AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
-          AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+          WEB_EXT_API_KEY: ${{ secrets.AMO_JWT_ISSUER }}
+          WEB_EXT_API_SECRET: ${{ secrets.AMO_JWT_SECRET }}
 
-      - uses: softprops/action-gh-release@v2
-        with:
-          files: web-ext-artifacts/*.zip
-          generate_release_notes: true
+      - name: Publish the GitHub release
+        run: gh release create "$GITHUB_REF_NAME" web-ext-artifacts/*.zip --verify-tag --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

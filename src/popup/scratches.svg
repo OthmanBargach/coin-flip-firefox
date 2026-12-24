@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Marks of a worn coin (see .coin-art in coin.css): light edge first, dark groove on top -->
+  <path stroke="#fff" stroke-opacity=".6" stroke-width="1.6" d="M69 23l10 11M73 22l5 6M21 66l9 12M57 80l13-7M27 34l6-7"/>
+  <g stroke="#1d1530">
+    <path stroke-width="1.8" d="M68 21l10 11M72 20l5 6M20 64l9 12M57 78l13-7M26 32l6-7"/>
+    <path stroke-width="2.4" d="M97 58l-9-2 3 6-7 1M30 95l4-9 3 5 4-8M88 20l-7 4"/>
+  </g>
+</svg>
