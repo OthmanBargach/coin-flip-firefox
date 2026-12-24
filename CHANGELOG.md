@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 — 2026-12-24
+
+- New drawing for the first coin and for the icons: a star on heads, a 1 on tails.
+
 ## 1.0.0 — 2026-12-24
 
 First public version.

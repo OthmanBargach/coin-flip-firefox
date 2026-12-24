@@ -62,6 +62,13 @@ test('every file is used, and every file used exists', () => {
   assert.deepEqual(notReferenced.toSorted(), ['fonts/LilitaOne-OFL.txt', 'fonts/Nunito-OFL.txt', 'manifest.json']);
 });
 
+test('every drawing of the page is used', () => {
+  const scripts = list('.js').map(read).join('\n');
+  const drawings = [...html.matchAll(/<symbol id="([\w-]+)"/g)].map((match) => match[1]);
+  assert.ok(drawings.length > 8);
+  assert.deepEqual(drawings.filter((id) => !scripts.includes(`'${id}'`)), []);
+});
+
 test('ids are unique, and those the scripts look for exist', () => {
   const ids = [...html.matchAll(/\sid="([\w-]+)"/g)].map((match) => match[1]);
   assert.equal(new Set(ids).size, ids.length);

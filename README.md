@@ -101,8 +101,8 @@ store/                  texts and pictures of the addons.mozilla.org page
 
 ### Adding a coin
 
-1. Add it to `COINS` in [`src/lib/coins.js`](src/lib/coins.js): its symbols, and how to win it.
-2. Draw its symbols, if they are new, as `<symbol>` in [`src/popup/popup.html`](src/popup/popup.html).
+1. Add it to `COINS` in [`src/lib/coins.js`](src/lib/coins.js): its symbol, and how to win it.
+2. Draw its symbol, if it is new, as a `<symbol>` in [`src/popup/popup.html`](src/popup/popup.html).
 3. Give it its colours in [`src/popup/coin.css`](src/popup/coin.css), under `[data-coin="…"]`.
 4. Name it in each `messages.json`, as `coin_<id>`.
 

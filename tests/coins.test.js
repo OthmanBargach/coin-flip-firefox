@@ -6,15 +6,13 @@ import { COINS, FIRST_COIN, WEAR_FULL, coinById, isWonByFlipping, newlyUnlocked,
 const read = (path) => readFileSync(new URL(`../src/${path}`, import.meta.url), 'utf8');
 const ALL = COINS.map(({ id }) => id);
 
-test('every coin has its own id, colours and symbols', () => {
+test('every coin has its own id, colours and symbol', () => {
   const css = read('popup/coin.css');
   const html = read('popup/popup.html');
   assert.equal(new Set(ALL).size, COINS.length);
-  for (const { id, heads, tails } of COINS) {
+  for (const { id, symbol } of COINS) {
     assert.ok(css.includes(`[data-coin="${id}"]`), `no palette for "${id}" in coin.css`);
-    for (const symbol of [heads, tails].filter((name) => name !== null)) {
-      assert.ok(html.includes(`<symbol id="${symbol}"`), `no symbol "${symbol}" in popup.html`);
-    }
+    assert.ok(html.includes(`<symbol id="${symbol}"`), `no symbol "${symbol}" in popup.html`);
   }
 });
 

@@ -97,11 +97,10 @@ export function buildRim() {
 /**
  * @param {Coin} coin
  * @param {'heads' | 'tails'} side
- * @returns {Element} What is struck on that side: a symbol, or a plain "1".
+ * @returns {Element} What is struck on that side: the symbol of the coin, or a plain "1".
  */
-export function createEmblem(coin, side) {
-  const symbol = coin[side];
-  return symbol === null ? createNode('span', 'digit', '1') : createSymbol(symbol, 'emblem');
+export function createEmblem({ symbol }, side) {
+  return side === 'heads' ? createSymbol(symbol, 'emblem') : createNode('span', 'digit', '1');
 }
 
 /**

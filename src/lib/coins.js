@@ -12,8 +12,8 @@ import { assert } from './assert.js';
 /**
  * @typedef {object} Coin
  * @property {string} id
- * @property {string} heads Symbol on the heads side: the id of a <symbol> in popup.html.
- * @property {string | null} tails Symbol on the tails side, or null for a plain "1".
+ * @property {string} symbol Struck on the heads side: the id of a <symbol> in popup.html.
+ *   The tails side of every coin shows a plain "1".
  * @property {Unlock} unlock
  */
 
@@ -22,18 +22,18 @@ export const WEAR_FULL = 500;
 
 /** @type {readonly Coin[]} In the order of the collection: those won by flipping come first, one after the other. */
 export const COINS = Object.freeze([
-  { id: 'gold', heads: 'cat-heads', tails: 'cat-tails', unlock: { type: 'start' } },
-  { id: 'silver', heads: 'star', tails: null, unlock: { type: 'flips', count: 10 } },
-  { id: 'copper', heads: 'star', tails: null, unlock: { type: 'flips', count: 30 } },
-  { id: 'jade', heads: 'tiles', tails: null, unlock: { type: 'flips', count: 75 } },
-  { id: 'obsidian', heads: 'gem', tails: null, unlock: { type: 'flips', count: 150 } },
-  { id: 'holo', heads: 'sparkle', tails: null, unlock: { type: 'flips', count: 300 } },
-  { id: 'winter', heads: 'snowflake', tails: null, unlock: { type: 'season', season: 'winter' } },
-  { id: 'valentine', heads: 'heart', tails: null, unlock: { type: 'season', season: 'valentine' } },
-  { id: 'easter', heads: 'flower', tails: null, unlock: { type: 'season', season: 'easter' } },
-  { id: 'summer', heads: 'sun', tails: null, unlock: { type: 'season', season: 'summer' } },
-  { id: 'halloween', heads: 'moon', tails: null, unlock: { type: 'season', season: 'halloween' } },
-  { id: 'edge', heads: 'infinity', tails: null, unlock: { type: 'edge' } },
+  { id: 'gold', symbol: 'star', unlock: { type: 'start' } },
+  { id: 'silver', symbol: 'star', unlock: { type: 'flips', count: 10 } },
+  { id: 'copper', symbol: 'star', unlock: { type: 'flips', count: 30 } },
+  { id: 'jade', symbol: 'tiles', unlock: { type: 'flips', count: 75 } },
+  { id: 'obsidian', symbol: 'gem', unlock: { type: 'flips', count: 150 } },
+  { id: 'holo', symbol: 'sparkle', unlock: { type: 'flips', count: 300 } },
+  { id: 'winter', symbol: 'snowflake', unlock: { type: 'season', season: 'winter' } },
+  { id: 'valentine', symbol: 'heart', unlock: { type: 'season', season: 'valentine' } },
+  { id: 'easter', symbol: 'flower', unlock: { type: 'season', season: 'easter' } },
+  { id: 'summer', symbol: 'sun', unlock: { type: 'season', season: 'summer' } },
+  { id: 'halloween', symbol: 'moon', unlock: { type: 'season', season: 'halloween' } },
+  { id: 'edge', symbol: 'infinity', unlock: { type: 'edge' } },
 ]);
 
 /** The coin everyone starts with. */

@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
   <!-- Icon of the toolbar button, drawn on a grid of 16 pixels: the same coin as icon.svg,
-       with only what remains readable at this size. -->
+       with only what remains readable at this size. The centre is darker, and the star has
+       no contour, so that it stands out. -->
   <circle cx="8" cy="8" r="8" fill="#1d1530"/>
   <circle cx="8" cy="8" r="7" fill="#ffd43b"/>
-  <circle cx="8" cy="8" r="6" fill="#f59a12"/>
-  <path fill="#fff3c4" stroke="#6b2f04" stroke-linejoin="round" d="M4.5 3.5 6.5 5.5h3l2-2V9.5Q11.5 12.5 8 12.5T4.5 9.5Z"/>
-  <path fill="#6b2f04" d="M6 7.5h1v1.5H6zM9 7.5h1v1.5H9zM7.5 10h1v.5h-1z"/>
+  <circle cx="8" cy="8" r="6" fill="#d9660a"/>
+  <path fill="#fff3c4" d="M8 3 9.47 6.38 13.14 6.73 10.38 9.17 11.17 12.77 8 10.9 4.83 12.77 5.62 9.17 2.86 6.73 6.53 6.38Z"/>
 </svg>

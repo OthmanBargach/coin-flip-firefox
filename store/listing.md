@@ -79,7 +79,7 @@ The code is open: https://github.com/OthmanBargach/coin-flip-firefox
 
 ## Pictures
 
-**Icon:** [`icon.png`](icon.png), 128 × 128, made from [`icon.svg`](icon.svg). The store does not take the SVG icon of the extension.
+**Icon:** [`icon.png`](icon.png), 128 × 128, made from [`src/icons/icon.svg`](../src/icons/icon.svg): the store does not take SVG icons.
 
 **Screenshots:** in [`screenshots/`](screenshots), 1280 × 800. The store takes a single set for every language, so the interface is in English and no text is added to the pictures: only their captions are translated.
 

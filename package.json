@@ -1,6 +1,6 @@
 {
   "name": "coin-flip-firefox",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "description": "Firefox extension: flip a coin with a smooth 3D animation, collectible coins and streak stats.",
